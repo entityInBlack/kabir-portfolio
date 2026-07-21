@@ -35,6 +35,10 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Post id is required' });
   }
 
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid post id' });
+  }
+
   if (!title || !type) {
     return res.status(400).json({ error: 'Title and type are required' });
   }
@@ -46,7 +50,6 @@ module.exports = async (req, res) => {
   try {
     await connectDB();
 
-    // slug is deliberately excluded from this $set — never touched on update.
     const updated = await Post.findByIdAndUpdate(
       id,
       { title, type, excerpt, content, coverImage, published: published || false },
