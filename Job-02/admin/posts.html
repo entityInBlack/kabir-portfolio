@@ -203,21 +203,24 @@
       }).join('');
     }
 
+
     // ===================== EDIT / DELETE (event delegation) =====================
     postsList.addEventListener('click', function (e) {
-      const editBtn = e.target.closest('.edit-btn');
-      const deleteBtn = e.target.closest('.delete-btn');
-      if (!editBtn && !deleteBtn) return;
+      const isEdit = e.target.closest('.edit-btn');
+      const isDelete = e.target.closest('.delete-btn');
+      if (!isEdit && !isDelete) return;
 
       const row = e.target.closest('.post-row');
       const postId = row.getAttribute('data-id');
+      const editBtn = row.querySelector('.edit-btn');
+      const deleteBtn = row.querySelector('.delete-btn');
 
-      if (editBtn) {
+      if (isEdit) {
         window.location.href = 'post-editor.html?id=' + encodeURIComponent(postId);
         return;
       }
 
-      if (deleteBtn) {
+      if (isDelete) {
         const confirmed = window.confirm('Delete this post? This cannot be undone.');
         if (!confirmed) return;
 
@@ -258,6 +261,8 @@
           });
       }
     });
+
+
 
     // ===================== AUTH CHECK + LOAD POSTS =====================
     checkAdminAuth(function () {
