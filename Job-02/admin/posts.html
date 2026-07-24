@@ -233,10 +233,15 @@
 
         const token = localStorage.getItem('adminToken');
 
-        fetch('/api/posts/delete?id=' + encodeURIComponent(postId), {
+        fetch('/api/posts/delete', {
           method: 'DELETE',
-          headers: { 'Authorization': 'Bearer ' + token }
-        })
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ id: postId })
+        })        
+
           .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
           .then(function (result) {
             if (result.ok) {
