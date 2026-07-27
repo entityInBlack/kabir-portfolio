@@ -185,6 +185,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ----------------------------------------------------------
+      3.6. Project detail page — fetch & render single project
+      ---------------------------------------------------------- */
+    const projectDetail = document.getElementById('projectDetail');
+    if (projectDetail) {
+      const slug = new URLSearchParams(window.location.search).get('slug');
+
+      function renderProjectNotFound() {
+        projectDetail.innerHTML = `
+          <div class="row justify-content-center">
+            <div class="col-lg-6 text-center project-detail-notfound">
+              <h2>Project Not Found</h2>
+              <p>This project doesn't exist or hasn't been published yet.</p>
+              <a href="portfolio.html" class="btn-outline" style="text-decoration:none; display:inline-block; margin-top:1rem;">&larr; Back to Portfolio</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProjectError() {
+        projectDetail.innerHTML = '<p class="text-center" style="color:#ff6b6b;">⚠️ Could not load project. Please try again later.</p>';
+      }
+
+      if (!slug) {
+        renderProjectNotFound();
+      } else {
+        fetch('/api/posts/get-by-slug?slug=' + encodeURIComponent(slug))
+          .then(res => {
+            if (res.status === 404) {
+              renderProjectNotFound();
+              return null;
+            }
+            if (!res.ok) {
+              throw new Error('Request failed');
+            }
+            return res.json();
+          })
+          .then(data => {
+            if (data === null) return; // 404 already handled above
+            if (!data || !data.post) {
+              throw new Error('Malformed response');
+            }
+
+            const post = data.post;
+            document.title = post.title + ' — Kabir';
+
+            const imgHtml = (post.coverImage && post.coverImage.url)
+              ? `<img src="${post.coverImage.url}" alt="${escapeHtml(post.title)}" class="project-detail-img">`
+              : '';
+
+            const excerptHtml = post.excerpt
+              ? `<p class="project-detail-excerpt">${escapeHtml(post.excerpt)}</p>`
+              : '';
+
+            projectDetail.innerHTML = `
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  ${imgHtml}
+                  <h2 class="project-detail-title">${escapeHtml(post.title)}</h2>
+                  ${excerptHtml}
+                  <div class="project-detail-content">${escapeHtml(post.content || '')}</div>
+                  <a href="portfolio.html" class="btn-outline" style="text-decoration:none; display:inline-block;">&larr; Back to Portfolio</a>
+                </div>
+              </div>
+            `;
+          })
+          .catch(renderProjectError);
+      }
+    }
+
+
+  /* ----------------------------------------------------------
      4. Scroll-triggered fade-up for cards
      ---------------------------------------------------------- */
   const fadeEls = document.querySelectorAll('.service-card, .skill-card, .client-card, .contact-info-card, .service-detail-card, .testimonial-card, .timeline-item');
