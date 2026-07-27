@@ -26,10 +26,12 @@ function slugify(text) {
     .replace(/-+/g, '-');
 }
 
-// Auto-generate slug from title on create, and re-generate if title changes.
-// Appends -2, -3, etc. on collision.
+// Auto-generate slug from title ONLY on first creation.
+// Once a slug exists, it stays fixed even if the title is edited later —
+// this keeps public URLs stable. Intentional slug changes would need a
+// separate "Edit Slug" feature (not yet built).
 PostSchema.pre('validate', async function (next) {
-  if (!this.isModified('title') && this.slug) {
+  if (this.slug) {
     return next();
   }
 
