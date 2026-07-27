@@ -113,6 +113,67 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { el.style.display = 'none'; }, 5000);
   }
 
+
+
+  /* ----------------------------------------------------------
+      3.5. Portfolio page — fetch & render project cards
+      ---------------------------------------------------------- */
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    if (portfolioGrid) {
+      fetch('/api/posts/list?type=project')
+        .then(res => res.json())
+        .then(data => {
+          const posts = data.posts || [];
+
+          if (!posts.length) {
+            portfolioGrid.innerHTML = '<p class="text-center" style="color:var(--gray);">No projects published yet. Check back soon!</p>';
+            return;
+          }
+
+          portfolioGrid.innerHTML = posts.map(post => {
+            const imgHtml = (post.coverImage && post.coverImage.url)
+              ? `<img src="${post.coverImage.url}" alt="${post.title}" class="project-card-img">`
+              : `<div class="project-card-img project-card-img--placeholder"></div>`;
+
+            return `
+              <div class="col-md-6 col-lg-4">
+                <a href="project.html?slug=${encodeURIComponent(post.slug)}" class="project-card-link">
+                  <div class="project-card">
+                    <div class="project-card-img-wrapper">${imgHtml}</div>
+                    <div class="project-card-body">
+                      <h3 class="project-card-title">${post.title}</h3>
+                      <p class="project-card-excerpt">${post.excerpt || ''}</p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            `;
+          }).join('');
+              // Fade-up animation for the dynamically rendered project cards
+            const projectCards = portfolioGrid.querySelectorAll('.project-card-link');
+            const projectCardObserver = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.style.opacity = '1';
+                  entry.target.style.transform = 'translateY(0)';
+                  projectCardObserver.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.1 });
+
+            projectCards.forEach((el, i) => {
+              el.style.opacity = '0';
+              el.style.transform = 'translateY(25px)';
+              el.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+              projectCardObserver.observe(el);
+            });
+        })
+        .catch(() => {
+          portfolioGrid.innerHTML = '<p class="text-center" style="color:#ff6b6b;">⚠️ Could not load projects. Please try again later.</p>';
+        });
+    }
+
+
   /* ----------------------------------------------------------
      4. Scroll-triggered fade-up for cards
      ---------------------------------------------------------- */
