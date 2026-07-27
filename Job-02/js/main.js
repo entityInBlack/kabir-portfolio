@@ -3,6 +3,16 @@
    Kabir Portfolio — main.js
    ============================================================ */
 
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ----------------------------------------------------------
@@ -132,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           portfolioGrid.innerHTML = posts.map(post => {
             const imgHtml = (post.coverImage && post.coverImage.url)
-              ? `<img src="${post.coverImage.url}" alt="${post.title}" class="project-card-img">`
+              ? `<img src="${post.coverImage.url}" alt="${escapeHtml(post.title)}" class="project-card-img">`
               : `<div class="project-card-img project-card-img--placeholder"></div>`;
 
             return `
@@ -141,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
                   <div class="project-card">
                     <div class="project-card-img-wrapper">${imgHtml}</div>
                     <div class="project-card-body">
-                      <h3 class="project-card-title">${post.title}</h3>
-                      <p class="project-card-excerpt">${post.excerpt || ''}</p>
+                      <h3 class="project-card-title">${escapeHtml(post.title)}</h3>
+                      <p class="project-card-excerpt">${escapeHtml(post.excerpt || '')}</p>
                     </div>
                   </div>
                 </a>
@@ -226,4 +236,3 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   updateClock();
   setInterval(updateClock, 1000);
-
