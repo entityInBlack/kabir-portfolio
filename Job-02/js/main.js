@@ -255,6 +255,70 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
+
+
+  /* ----------------------------------------------------------
+        3.7. Blog page — fetch & render blog post cards
+        ---------------------------------------------------------- */
+      const blogGrid = document.getElementById('blogGrid');
+      if (blogGrid) {
+        fetch('/api/posts/list?type=blog')
+          .then(res => res.json())
+          .then(data => {
+            const posts = data.posts || [];
+
+            if (!posts.length) {
+              blogGrid.innerHTML = '<p class="text-center" style="color:var(--gray);">No posts published yet. Check back soon!</p>';
+              return;
+            }
+
+            blogGrid.innerHTML = posts.map(post => {
+              const imgHtml = (post.coverImage && post.coverImage.url)
+                ? `<img src="${post.coverImage.url}" alt="${escapeHtml(post.title)}" class="project-card-img">`
+                : `<div class="project-card-img project-card-img--placeholder"></div>`;
+
+              return `
+                <div class="col-md-6 col-lg-4">
+                  <a href="post.html?slug=${encodeURIComponent(post.slug)}" class="project-card-link">
+                    <div class="project-card">
+                      <div class="project-card-img-wrapper">${imgHtml}</div>
+                      <div class="project-card-body">
+                        <h3 class="project-card-title">${escapeHtml(post.title)}</h3>
+                        <p class="project-card-excerpt">${escapeHtml(post.excerpt || '')}</p>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              `;
+            }).join('');
+
+            // Fade-up animation for the dynamically rendered blog cards
+            const blogCards = blogGrid.querySelectorAll('.project-card-link');
+            const blogCardObserver = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.style.opacity = '1';
+                  entry.target.style.transform = 'translateY(0)';
+                  blogCardObserver.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.1 });
+
+            blogCards.forEach((el, i) => {
+              el.style.opacity = '0';
+              el.style.transform = 'translateY(25px)';
+              el.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+              blogCardObserver.observe(el);
+            });
+          })
+          .catch(() => {
+            blogGrid.innerHTML = '<p class="text-center" style="color:#ff6b6b;">⚠️ Could not load posts. Please try again later.</p>';
+          });
+      }
+
+    
+
+
   /* ----------------------------------------------------------
      4. Scroll-triggered fade-up for cards
      ---------------------------------------------------------- */
