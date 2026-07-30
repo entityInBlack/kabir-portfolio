@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
               return `
                 <div class="col-md-6 col-lg-4">
-                  <a href="post.html?slug=${encodeURIComponent(post.slug)}" class="project-card-link">
+                  <a href="blog-post.html?slug=${encodeURIComponent(post.slug)}" class="project-card-link">
                     <div class="project-card">
                       <div class="project-card-img-wrapper">${imgHtml}</div>
                       <div class="project-card-body">
