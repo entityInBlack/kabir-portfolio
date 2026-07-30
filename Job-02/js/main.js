@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!slug) {
         renderProjectNotFound();
       } else {
-        fetch('/api/posts/get-by-slug?slug=' + encodeURIComponent(slug))
+        fetch('/api/posts/get-by-slug?slug=' + encodeURIComponent(slug) + '&type=project')
           .then(res => {
             if (res.status === 404) {
               renderProjectNotFound();
@@ -315,6 +315,76 @@ document.addEventListener('DOMContentLoaded', () => {
             blogGrid.innerHTML = '<p class="text-center" style="color:#ff6b6b;">⚠️ Could not load posts. Please try again later.</p>';
           });
       }
+
+      /* ----------------------------------------------------------
+      3.8. Post detail page — fetch & render single blog post
+      ---------------------------------------------------------- */
+    const postDetail = document.getElementById('postDetail');
+    if (postDetail) {
+      const slug = new URLSearchParams(window.location.search).get('slug');
+
+      function renderPostNotFound() {
+        postDetail.innerHTML = `
+          <div class="row justify-content-center">
+            <div class="col-lg-6 text-center project-detail-notfound">
+              <h2>Post Not Found</h2>
+              <p>This post doesn't exist or hasn't been published yet.</p>
+              <a href="blog.html" class="btn-outline" style="text-decoration:none; display:inline-block; margin-top:1rem;">&larr; Back to Blog</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPostError() {
+        postDetail.innerHTML = '<p class="text-center" style="color:#ff6b6b;">⚠️ Could not load post. Please try again later.</p>';
+      }
+
+      if (!slug) {
+        renderPostNotFound();
+      } else {
+        fetch('/api/posts/get-by-slug?slug=' + encodeURIComponent(slug) + '&type=blog')
+          .then(res => {
+            if (res.status === 404) {
+              renderPostNotFound();
+              return null;
+            }
+            if (!res.ok) {
+              throw new Error('Request failed');
+            }
+            return res.json();
+          })
+          .then(data => {
+            if (data === null) return; // 404 already handled above
+            if (!data || !data.post) {
+              throw new Error('Malformed response');
+            }
+
+            const post = data.post;
+            document.title = post.title + ' — Kabir';
+
+            const imgHtml = (post.coverImage && post.coverImage.url)
+              ? `<img src="${post.coverImage.url}" alt="${escapeHtml(post.title)}" class="project-detail-img">`
+              : '';
+
+            const excerptHtml = post.excerpt
+              ? `<p class="project-detail-excerpt">${escapeHtml(post.excerpt)}</p>`
+              : '';
+
+            postDetail.innerHTML = `
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  ${imgHtml}
+                  <h2 class="project-detail-title">${escapeHtml(post.title)}</h2>
+                  ${excerptHtml}
+                  <div class="project-detail-content">${escapeHtml(post.content || '')}</div>
+                  <a href="blog.html" class="btn-outline" style="text-decoration:none; display:inline-block;">&larr; Back to Blog</a>
+                </div>
+              </div>
+            `;
+          })
+          .catch(renderPostError);
+      }
+    }
 
     
 
