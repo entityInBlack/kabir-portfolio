@@ -18,7 +18,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ----------------------------------------------------------
      1. Active nav link highlighting based on current page
      ---------------------------------------------------------- */
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const pageGroups = {
+    'project.html': 'portfolio.html',
+    'blog-post.html': 'blog.html',
+  };
+  const rawPage = window.location.pathname.split('/').pop() || 'index.html';
+  const currentPage = pageGroups[rawPage] || rawPage;
+
   document.querySelectorAll('.nav-link').forEach(link => {
     link.classList.remove('active');
     if (link.getAttribute('href') === currentPage) {
