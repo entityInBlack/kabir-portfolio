@@ -6,7 +6,8 @@ const CARDS = [
 ].join(', ');
 
 // Cards fade up one after another when they are scrolled into view.
-export default function useFadeUp() {
+// Pass "content" when the cards appear later, for example after loading from the server.
+export default function useFadeUp(selector = CARDS, content) {
   // A layout effect hides the cards before the first paint, so they do not flash.
   useLayoutEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -19,7 +20,7 @@ export default function useFadeUp() {
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll(CARDS).forEach((card, i) => {
+    document.querySelectorAll(selector).forEach((card, i) => {
       card.style.opacity = '0';
       card.style.transform = 'translateY(25px)';
       card.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
@@ -27,5 +28,5 @@ export default function useFadeUp() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [selector, content]);
 }

@@ -3,8 +3,11 @@ import Layout from './components/Layout.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Home from './pages/Home.jsx';
-import Placeholder from './pages/Placeholder.jsx';
+import NotFound from './pages/NotFound.jsx';
+import PostDetailPage from './pages/PostDetailPage.jsx';
+import PostListPage from './pages/PostListPage.jsx';
 import Service from './pages/Service.jsx';
+import { blogSection, portfolioSection } from './postSections.js';
 
 export default function App() {
   return (
@@ -12,14 +15,16 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="portfolio" element={<Placeholder key="portfolio" title="Portfolio" />} />
-        <Route path="blog" element={<Placeholder key="blog" title="Blog" />} />
         <Route path="service" element={<Service />} />
         <Route path="contact" element={<Contact />} />
-        <Route
-          path="*"
-          element={<Placeholder title="Page not found" message="This page does not exist." />}
-        />
+        {[portfolioSection, blogSection].map((section) => (
+          <Route key={section.type} path={section.path}>
+            {/* The keys make React start fresh when switching between Portfolio and Blog. */}
+            <Route index element={<PostListPage key={section.type} section={section} />} />
+            <Route path=":slug" element={<PostDetailPage key={section.type} section={section} />} />
+          </Route>
+        ))}
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
