@@ -1,0 +1,31 @@
+import { useLayoutEffect } from 'react';
+
+const CARDS = [
+  '.service-card', '.skill-card', '.client-card', '.contact-info-card',
+  '.service-detail-card', '.testimonial-card',
+].join(', ');
+
+// Cards fade up one after another when they are scrolled into view.
+export default function useFadeUp() {
+  // A layout effect hides the cards before the first paint, so they do not flash.
+  useLayoutEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(CARDS).forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(25px)';
+      card.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+      observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+}

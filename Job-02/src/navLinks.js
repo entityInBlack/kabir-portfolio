@@ -1,4 +1,4 @@
-// The menu and the routes both use this list.
+// The links shown in the menu.
 export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },

@@ -1,10 +1,8 @@
-import { useEffect } from 'react';
+import useDocumentTitle from '../hooks/useDocumentTitle.js';
 
 // Temporary page used until the real page is converted to React.
 export default function Placeholder({ title, message = 'This page is not converted to React yet.' }) {
-  useEffect(() => {
-    document.title = `${title} — Kabir`;
-  }, [title]);
+  useDocumentTitle(`${title} — Kabir`);
 
   return (
     <section className="page-title-section">
