@@ -1,5 +1,10 @@
 import { Route, Routes } from 'react-router-dom';
+import AdminLayout from './components/AdminLayout.jsx';
 import Layout from './components/Layout.jsx';
+import Dashboard from './pages/admin/Dashboard.jsx';
+import Login from './pages/admin/Login.jsx';
+import PostEditor from './pages/admin/PostEditor.jsx';
+import Posts from './pages/admin/Posts.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Home from './pages/Home.jsx';
@@ -25,6 +30,14 @@ export default function App() {
           </Route>
         ))}
         <Route path="*" element={<NotFound />} />
+      </Route>
+
+      {/* The admin pages have their own menu and footer. */}
+      <Route element={<AdminLayout />}>
+        <Route path="admin/login" element={<Login />} />
+        <Route path="admin/dashboard" element={<Dashboard />} />
+        <Route path="admin/posts" element={<Posts />} />
+        <Route path="admin/post-editor" element={<PostEditor />} />
       </Route>
     </Routes>
   );

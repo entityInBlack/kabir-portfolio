@@ -1,0 +1,76 @@
+/* Copied from the old admin/post-editor.html. Limited to the post editor, because
+   the ".form-group" rules would otherwise change the contact form and the login form. */
+.post-editor .form-group { margin-bottom: 1.5rem; }
+.post-editor .form-group label {
+  display: block;
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.post-editor .form-group input[type="text"],
+.post-editor .form-group select,
+.post-editor .form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  padding: 0.65rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+.post-editor .form-group textarea { resize: vertical; min-height: 100px; }
+.post-editor .form-group input[type="text"]:focus,
+.post-editor .form-group select:focus,
+.post-editor .form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.post-editor .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.post-editor .checkbox-row label {
+  margin: 0;
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--gray);
+}
+.post-editor .image-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.post-editor .image-preview {
+  width: 90px;
+  height: 90px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.post-editor .upload-status {
+  font-size: 0.82rem;
+  color: var(--gray);
+}
+.post-editor .upload-status.success { color: #6fcf7d; }
+.post-editor .upload-status.error { color: #e06c6c; }
+.post-editor .form-error {
+  color: #e06c6c;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+.post-editor .btn-gold {
+  background: var(--gold);
+  color: #111;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.post-editor .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
