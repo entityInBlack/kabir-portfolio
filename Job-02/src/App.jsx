@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom';
 import AdminLayout from './components/AdminLayout.jsx';
 import Layout from './components/Layout.jsx';
+import { LegacyPostRedirect, LegacyRedirect } from './components/LegacyRedirect.jsx';
+import { legacyPages, legacyPostPages } from './legacyRoutes.js';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import Login from './pages/admin/Login.jsx';
 import PostEditor from './pages/admin/PostEditor.jsx';
@@ -39,6 +41,14 @@ export default function App() {
         <Route path="admin/posts" element={<Posts />} />
         <Route path="admin/post-editor" element={<PostEditor />} />
       </Route>
+
+      {/* Old ".html" addresses. */}
+      {legacyPages.map(({ from, to }) => (
+        <Route key={from} path={from} element={<LegacyRedirect to={to} />} />
+      ))}
+      {legacyPostPages.map(({ from, to }) => (
+        <Route key={from} path={from} element={<LegacyPostRedirect to={to} />} />
+      ))}
     </Routes>
   );
 }

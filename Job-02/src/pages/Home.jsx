@@ -62,7 +62,8 @@ function AboutSection() {
   return (
     <section className="bg-navy-light">
       <div className="container">
-        <div className="row align-items-center g-5">
+        {/* The wide side gap is only for large screens; on phones it made the page scroll sideways. */}
+        <div className="row align-items-center gy-5 gx-lg-5">
           <div className="col-lg-5">
             <div className="about-img-wrapper">
               <div className="about-img-placeholder">
@@ -179,7 +180,7 @@ function FeedbackSection() {
           <div className="col-md-8 col-lg-6">
             <div className="testimonial-card text-center">
               <div className="testimonial-img-wrapper">
-                <img src="/images/apu roy.jpg" alt="Abir Ahmed" className="testimonial-img" />
+                <img src="/images/apu roy.jpg" alt="Apu Roy" className="testimonial-img" />
               </div>
               <p className="testimonial-text mt-4">
                 "Kabir built our company website from scratch and delivered beyond expectations.

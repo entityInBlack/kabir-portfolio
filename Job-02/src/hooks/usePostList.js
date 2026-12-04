@@ -11,9 +11,12 @@ export default function usePostList(type) {
     setResult(LOADING);
 
     fetch(`/api/posts/list?type=${type}`, { signal: controller.signal })
-      .then((res) => res.json())
-      // Same as the old page: a server error shows the "nothing published" message (task 7).
-      .then((data) => setResult({ status: 'ready', posts: data.posts || [] }))
+      .then(async (res) => {
+        if (!res.ok) throw new Error('Request failed');
+        const data = await res.json();
+        if (!Array.isArray(data?.posts)) throw new Error('Malformed response');
+        setResult({ status: 'ready', posts: data.posts });
+      })
       .catch(() => {
         if (!controller.signal.aborted) setResult({ status: 'error', posts: [] });
       });

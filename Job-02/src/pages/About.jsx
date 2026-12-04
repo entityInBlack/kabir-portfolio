@@ -51,7 +51,8 @@ export default function About() {
 
       <section className="bg-navy">
         <div className="container">
-          <div className="row align-items-center g-5">
+          {/* The wide side gap is only for large screens; on phones it made the page scroll sideways. */}
+          <div className="row align-items-center gy-5 gx-lg-5">
             <div className="col-lg-5">
               <div className="bio-img-placeholder">
                 <img

@@ -202,7 +202,7 @@ function Editor({ editId }) {
               <label htmlFor="publishedInput">Publish immediately</label>
             </div>
 
-            <button className="btn-gold" type="button" onClick={handleSave} disabled={saving || loadFailed}>
+            <button className="btn-gold" type="button" onClick={handleSave} disabled={saving || loadFailed || cover.uploading}>
               {saving ? mode.saving : mode.save}
             </button>
 

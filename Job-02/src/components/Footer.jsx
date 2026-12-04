@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="row align-items-center">
           <div className="col-md-6">
             <p className="mb-0">
-              &copy; 2025 Kabir. All rights reserved. &nbsp;|&nbsp;{' '}
+              &copy; {new Date().getFullYear()} Kabir. All rights reserved. &nbsp;|&nbsp;{' '}
               <LiveClock />
             </p>
           </div>

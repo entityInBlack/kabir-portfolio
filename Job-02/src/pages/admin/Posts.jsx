@@ -20,8 +20,10 @@ export default function Posts() {
     const controller = new AbortController();
 
     adminRequest('/api/posts/list', { signal: controller.signal })
-      // Same as the old page: a server error shows the "No posts yet" message (task 7).
-      .then(({ data }) => setPosts(data.posts || []))
+      .then(({ ok, data }) => {
+        if (!ok || !Array.isArray(data?.posts)) throw new Error('Request failed');
+        setPosts(data.posts);
+      })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });

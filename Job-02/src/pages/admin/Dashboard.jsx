@@ -36,7 +36,7 @@ export default function Dashboard() {
               <span>{admin.email || 'Admin'}</span>
             </h2>
             <p style={{ color: 'var(--gray)', fontSize: '0.95rem', marginBottom: '2rem' }}>
-              You&apos;re securely logged in. Project and content management tools will appear here as they&apos;re built.
+              You&apos;re securely logged in. Use Manage Posts to add or edit your projects and blogs.
             </p>
             <Link
               to="/admin/posts"

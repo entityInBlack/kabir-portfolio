@@ -26,7 +26,7 @@ export default function AdminLayout() {
           <div className="row align-items-center">
             <div className="col-12 text-center">
               <p className="mb-0">
-                &copy; 2025 Kabir. All rights reserved. &nbsp;|&nbsp;{' '}
+                &copy; {new Date().getFullYear()} Kabir. All rights reserved. &nbsp;|&nbsp;{' '}
                 <LiveClock format={formatTime} />
               </p>
             </div>

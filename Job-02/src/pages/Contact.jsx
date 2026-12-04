@@ -83,7 +83,6 @@ export default function Contact() {
               <div className="map-placeholder">
                 <span className="map-icon">📍</span>
                 <p>Dhaka, Bangladesh</p>
-                <small>Google Maps embed — add your API key to enable the live map below.</small>
                 <div className="mt-4">
                   <a
                     href="https://maps.google.com/?q=Dhaka,Bangladesh"
