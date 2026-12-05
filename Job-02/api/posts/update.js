@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Post = require('../../models/Post');
+const { deleteImage } = require('../utils/cloudinary');
 
 let isConnected = false;
 
@@ -51,6 +52,8 @@ module.exports = async (req, res) => {
   try {
     await connectDB();
 
+    const previous = await Post.findById(id);
+
     const updated = await Post.findByIdAndUpdate(
       id,
       { title, type, excerpt, content, coverImage, published: published || false },
@@ -59,6 +62,16 @@ module.exports = async (req, res) => {
 
     if (!updated) {
       return res.status(404).json({ error: 'Post not found' });
+    }
+
+    // Delete the replaced cover image, only after the post is saved.
+    const oldImage = previous?.coverImage?.publicId;
+    if (oldImage && coverImage !== undefined && coverImage?.publicId !== oldImage) {
+      try {
+        await deleteImage(oldImage);
+      } catch (imgErr) {
+        console.error('Cloudinary cleanup failed for', oldImage, imgErr);
+      }
     }
 
     return res.status(200).json({ post: updated });

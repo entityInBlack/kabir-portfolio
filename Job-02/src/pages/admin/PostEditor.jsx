@@ -189,7 +189,7 @@ function Editor({ editId }) {
             <div className="form-group">
               <label htmlFor="imageInput">Cover Image (optional)</label>
               <div className="image-upload-row">
-                <input type="file" id="imageInput" accept="image/*" onChange={handleImage} />
+                <input type="file" id="imageInput" accept="image/*" onChange={handleImage} disabled={saving} />
                 {cover.coverImage && (
                   <img className="image-preview" src={cover.coverImage.url} alt="Cover preview" />
                 )}

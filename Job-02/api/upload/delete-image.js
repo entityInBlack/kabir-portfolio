@@ -1,5 +1,15 @@
+const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
+const Post = require('../../models/Post');
 const { deleteImage } = require('../utils/cloudinary');
+
+let isConnected = false;
+
+async function connectDB() {
+  if (isConnected) return;
+  await mongoose.connect(process.env.MONGODB_URI);
+  isConnected = true;
+}
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -27,6 +37,13 @@ module.exports = async (req, res) => {
   }
 
   try {
+    await connectDB();
+
+    // Never delete an image that a post still shows.
+    if (await Post.exists({ 'coverImage.publicId': publicId })) {
+      return res.status(409).json({ error: 'Image is used by a post' });
+    }
+
     const result = await deleteImage(publicId);
     return res.status(200).json({ success: true, result });
   } catch (err) {
