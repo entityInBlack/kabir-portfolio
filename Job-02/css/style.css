@@ -1238,6 +1238,21 @@ section { padding: 90px 0; }
   padding: 0.45rem 1.3rem;
   font-size: 0.85rem;
 }
+/* The admin's way in: top right, just below the menu. */
+.admin-login {
+  position: relative;
+  height: 0;
+  z-index: 900; /* above the page, below the menu */
+}
+.admin-login-link {
+  position: absolute;
+  top: 12px;
+  right: 2rem;
+  padding: 0.3rem 1rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  background-color: var(--navy);
+}
 .bottom-back {
   background-color: var(--navy);
   border-top: 1px solid rgba(245,166,35,0.2);
