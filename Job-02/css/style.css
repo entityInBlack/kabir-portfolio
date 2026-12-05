@@ -1326,6 +1326,13 @@ section { padding: 90px 0; }
 }
 .slider-arrow--prev { left: 8px; }
 .slider-arrow--next { right: 8px; }
+/* With a mouse the arrows show only while it is over the picture.
+   Phones have no hover, so there they stay visible. */
+@media (hover: hover) {
+  .slider-arrow { opacity: 0; transition: opacity 0.25s ease; }
+  .image-slider:hover .slider-arrow,
+  .slider-arrow:focus-visible { opacity: 1; }
+}
 .slider-dots {
   position: absolute;
   bottom: 8px;
