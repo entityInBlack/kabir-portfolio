@@ -3,6 +3,7 @@
 const location = 'Dhaka, Bangladesh';
 const degree = 'B.Sc. Computer Science';
 const freelance = 'Available';
+const email = 'jahinkabir2024@gmail.com';
 
 // The short introduction on the main page.
 export const aboutIntro =
@@ -13,7 +14,7 @@ export const aboutIntro =
 export const quickFacts = [
   { label: '📍 Location', value: location },
   { label: '🎓 Degree', value: degree },
-  { label: '📧 Email', value: 'jahinkabir@gmail.com' },
+  { label: '📧 Email', value: email },
   { label: '🌐 Freelance', value: freelance },
 ];
 
@@ -21,7 +22,7 @@ export const quickFacts = [
 export const personalDetails = [
   [
     { label: '📍 Location', value: location },
-    { label: '📧 Email', value: 'kabir@example.com' },
+    { label: '📧 Email', value: email },
     { label: '📞 Phone', value: '+880 1700 000000' },
   ],
   [
@@ -151,7 +152,7 @@ const skills = [
 export const contentDefaults = { services, clients, skills };
 
 export const contactDetails = [
-  { icon: '📧', label: 'Email', value: 'kabir@gmail.com', note: 'I reply within 24 hours' },
+  { icon: '📧', label: 'Email', value: email, note: 'I reply within 24 hours' },
   { icon: '📞', label: 'Phone', value: '+880 1521102651', note: 'Available Sun – Thu, 10am – 7pm' },
   {
     icon: '📍',
@@ -162,9 +163,11 @@ export const contactDetails = [
   },
 ];
 
-// The addresses stay "#" until the real ones are known.
+// Websites open in a new tab; the email link opens the visitor's email program.
+const newTab = { target: '_blank', rel: 'noopener noreferrer' };
+
 export const socialLinks = [
-  { icon: '🐙', label: 'GitHub', href: '#' },
-  { icon: '💼', label: 'LinkedIn', href: '#' },
-  { icon: '📧', label: 'Email', href: '#' },
+  { icon: '🐙', label: 'GitHub', href: 'https://github.com/entityInBlack/', ...newTab },
+  { icon: '💼', label: 'LinkedIn', href: 'https://www.linkedin.com/in/jahin-kabir-a9304b318/', ...newTab },
+  { icon: '📧', label: 'Email', href: `mailto:${email}` },
 ];

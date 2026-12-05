@@ -158,7 +158,7 @@ function ContactSection() {
 
         <div className="d-flex gap-3 flex-wrap justify-content-center mt-5">
           {socialLinks.map((link) => (
-            <a href={link.href} className="btn-outline" style={{ padding: '0.6rem 1.5rem', fontSize: '0.88rem' }} key={link.label}>
+            <a href={link.href} target={link.target} rel={link.rel} className="btn-outline"style={{ padding: '0.6rem 1.5rem', fontSize: '0.88rem' }} key={link.label}>
               {link.icon} {link.label}
             </a>
           ))}

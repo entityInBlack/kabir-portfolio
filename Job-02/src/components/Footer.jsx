@@ -17,7 +17,7 @@ export default function Footer() {
             {socialLinks.map((link) => (
               // The spaces keep the gap between the links.
               <Fragment key={link.label}>
-                <a href={link.href} className="footer-link ms-3">{link.label}</a>{' '}
+                <a href={link.href} target={link.target} rel={link.rel} className="footer-link ms-3">{link.label}</a>{' '}
               </Fragment>
             ))}
           </div>
