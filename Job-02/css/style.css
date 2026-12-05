@@ -1130,6 +1130,8 @@ section { padding: 90px 0; }
   height: 100%;
   transition: all 0.35s ease;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .project-card::before {
   content: '';
@@ -1151,6 +1153,7 @@ section { padding: 90px 0; }
 .project-card-img-wrapper {
   width: 100%;
   height: 200px;
+  flex-shrink: 0;
   overflow: hidden;
 }
 .project-card-img {
@@ -1166,7 +1169,13 @@ section { padding: 90px 0; }
   background: linear-gradient(135deg, #1a2050 0%, var(--navy) 100%);
 }
 
-.project-card-body { padding: 1.6rem 1.5rem; }
+.project-card-body {
+  display: block;
+  flex: 1;
+  padding: 1.6rem 1.5rem;
+  color: inherit;
+  text-decoration: none;
+}
 
 .project-card-title {
   font-family: 'Playfair Display', serif;
@@ -1254,27 +1263,101 @@ section { padding: 90px 0; }
 }
 .project-detail-title, .project-detail-content { overflow-wrap: anywhere; }
 
-.project-gallery button {
+/* The slider on the project page. The whole image is shown, not cut. */
+.project-gallery {
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(245,166,35,0.25);
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.project-gallery-open {
   display: block;
+  width: 100%;
+  height: 100%;
   padding: 0;
   background: none;
   border: none;
   cursor: zoom-in;
 }
-.project-gallery .project-gallery-main { width: 100%; }
-.project-gallery .project-detail-img { display: block; margin-bottom: 0; }
-.project-gallery-thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+.project-gallery-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.project-gallery-thumb img {
-  width: 110px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid rgba(245,166,35,0.25);
+
+/* Image slider (project cards and the project page). */
+.image-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.image-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.image-slide.active { opacity: 1; visibility: visible; }
+.image-slide > a { display: block; height: 100%; }
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 4px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--gold);
+  background: rgba(10, 15, 40, 0.8);
+  border: 1px solid rgba(245,166,35,0.6);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.slider-arrow--prev { left: 8px; }
+.slider-arrow--next { right: 8px; }
+.slider-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 2px 6px;
+  background: rgba(10, 15, 40, 0.75);
+  border-radius: 50px;
+}
+/* The dot looks small but the part that can be tapped is larger. */
+.slider-dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.slider-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+.slider-dot.active::before { background: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  .image-slide { transition: none; }
 }
 
 .lightbox {
