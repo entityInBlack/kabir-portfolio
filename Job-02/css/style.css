@@ -1296,18 +1296,28 @@ section { padding: 90px 0; }
   height: 100%;
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
+  isolation: isolate;
 }
+/* The new image fades in on top of the old one. The old one stays until the
+   new one covers it, so the background never shows through between them. */
 .image-slide {
   position: absolute;
   inset: 0;
+  background: var(--card-bg);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease, visibility 0.5s;
+  transition: opacity 0s linear 1.2s, visibility 0s linear 1.2s;
 }
-.image-slide.active { opacity: 1; visibility: visible; }
+.image-slide.active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.2s ease-in-out, visibility 0s;
+}
 .image-slide > a { display: block; height: 100%; }
 .slider-arrow {
   position: absolute;
+  z-index: 2;
   top: 50%;
   transform: translateY(-50%);
   width: 34px;
@@ -1335,6 +1345,7 @@ section { padding: 90px 0; }
 }
 .slider-dots {
   position: absolute;
+  z-index: 2;
   bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
@@ -1364,7 +1375,7 @@ section { padding: 90px 0; }
 }
 .slider-dot.active::before { background: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
-  .image-slide { transition: none; }
+  .image-slide, .image-slide.active { transition: none; }
 }
 
 .lightbox {

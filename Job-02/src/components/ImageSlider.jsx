@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const DELAY = 3000; // how long each image stays
+const DELAY = 4000; // from one change to the next, including the fade in style.css
 const SWIPE = 40; // how far a finger must move, in pixels
 
 // Images that change by themselves, with arrows, dots and swiping.
