@@ -3,6 +3,7 @@ import AdminLayout from './components/AdminLayout.jsx';
 import Layout from './components/Layout.jsx';
 import { LegacyPostRedirect, LegacyRedirect, LegacySlugRedirect } from './components/LegacyRedirect.jsx';
 import { legacyPages, legacyPostPages, legacySlugPages, removedPages } from './legacyRoutes.js';
+import ContentManager from './pages/admin/ContentManager.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import Login from './pages/admin/Login.jsx';
 import PostEditor from './pages/admin/PostEditor.jsx';
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="admin/dashboard" element={<Dashboard />} />
         <Route path="admin/posts" element={<Posts />} />
         <Route path="admin/post-editor" element={<PostEditor />} />
+        <Route path="admin/content/:kind" element={<ContentManager />} />
       </Route>
 
       {/* Addresses that moved. "replace" keeps them out of the history. */}

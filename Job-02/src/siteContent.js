@@ -31,8 +31,10 @@ export const personalDetails = [
   ],
 ];
 
+// Services, clients and skills are edited on the admin pages and kept in the database.
+// The lists below are shown only until they have been put into the database.
 // "line" is shown on the main page, "details" and "features" on the Service page.
-export const services = [
+const services = [
   {
     icon: '💻',
     name: 'Frontend Development',
@@ -127,12 +129,26 @@ export const testimonials = [
   },
 ];
 
-export const clients = [
-  { logo: '🏢', name: 'TechNova Solutions', role: 'Web Redesign & Optimization' },
-  { logo: '🛒', name: 'ShopEase BD', role: 'E-Commerce Platform' },
-  { logo: '🌱', name: 'GreenLeaf NGO', role: 'Non-Profit Website' },
-  { logo: '🚀', name: 'StartupDhaka', role: 'Full-Stack Web App' },
+const clients = [
+  { icon: '🏢', name: 'TechNova Solutions', work: 'Web Redesign & Optimization' },
+  { icon: '🛒', name: 'ShopEase BD', work: 'E-Commerce Platform' },
+  { icon: '🌱', name: 'GreenLeaf NGO', work: 'Non-Profit Website' },
+  { icon: '🚀', name: 'StartupDhaka', work: 'Full-Stack Web App' },
 ];
+
+// "level" is a percentage.
+const skills = [
+  { icon: '🌐', name: 'HTML5', level: 95 },
+  { icon: '🎨', name: 'CSS3', level: 90 },
+  { icon: '⚡', name: 'JavaScript', level: 88 },
+  { icon: '⚛️', name: 'React', level: 80 },
+  { icon: '🅱️', name: 'Bootstrap', level: 92 },
+  { icon: '🟢', name: 'Node.js', level: 75 },
+  { icon: '🗄️', name: 'MySQL', level: 78 },
+  { icon: '🐙', name: 'Git / GitHub', level: 85 },
+];
+
+export const contentDefaults = { services, clients, skills };
 
 export const contactDetails = [
   { icon: '📧', label: 'Email', value: 'kabir@gmail.com', note: 'I reply within 24 hours' },

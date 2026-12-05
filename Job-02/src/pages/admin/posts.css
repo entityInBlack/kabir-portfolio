@@ -16,6 +16,13 @@
   object-fit: cover;
   background: rgba(255,255,255,0.08);
 }
+/* Services, clients and skills have an emoji in place of a picture. */
+.admin-posts .content-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
 .admin-posts .post-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .admin-posts .post-actions { white-space: nowrap; }
 @media (max-width: 576px) {

@@ -5,6 +5,13 @@ import PageTitle from '../../components/PageTitle.jsx';
 import useAdminAuth from '../../hooks/useAdminAuth.js';
 import useDocumentTitle from '../../hooks/useDocumentTitle.js';
 
+const MANAGE_PAGES = [
+  { to: '/admin/posts', label: 'Manage Projects' },
+  { to: '/admin/content/services', label: 'Manage Services' },
+  { to: '/admin/content/clients', label: 'Manage Clients' },
+  { to: '/admin/content/skills', label: 'Manage Skills' },
+];
+
 export default function Dashboard() {
   useDocumentTitle('Admin Dashboard — Kabir');
   const admin = useAdminAuth();
@@ -36,18 +43,23 @@ export default function Dashboard() {
               <span>{admin.email || 'Admin'}</span>
             </h2>
             <p style={{ color: 'var(--gray)', fontSize: '0.95rem', marginBottom: '2rem' }}>
-              You&apos;re securely logged in. Use Manage Projects to add or edit your projects.
+              You&apos;re securely logged in. Use the buttons below to add or edit your website.
             </p>
-            <Link
-              to="/admin/posts"
-              className="btn-outline"
-              style={{ textDecoration: 'none', display: 'inline-block', marginRight: '0.75rem' }}
-            >
-              Manage Projects
-            </Link>{' '}
-            <button type="button" className="btn-outline" style={{ border: 'none', cursor: 'pointer' }} onClick={logOut}>
-              Log Out
-            </button>
+            <div className="d-flex flex-wrap gap-3">
+              {MANAGE_PAGES.map(({ to, label }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="btn-outline"
+                  style={{ textDecoration: 'none', display: 'inline-block' }}
+                >
+                  {label}
+                </Link>
+              ))}
+              <button type="button" className="btn-outline" style={{ border: 'none', cursor: 'pointer' }} onClick={logOut}>
+                Log Out
+              </button>
+            </div>
           </div>
         ) : (
           <div className="service-card" style={{ padding: '2.5rem', textAlign: 'center' }}>

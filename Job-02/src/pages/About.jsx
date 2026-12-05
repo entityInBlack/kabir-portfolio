@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import BottomBack from '../components/BottomBack.jsx';
 import ClientCard from '../components/ClientCard.jsx';
+import ContentCards from '../components/ContentCards.jsx';
 import PageTitle from '../components/PageTitle.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
-import useFadeUp from '../hooks/useFadeUp.js';
-import useSkillBars from '../hooks/useSkillBars.js';
-import { clients, personalDetails } from '../siteContent.js';
+import { personalDetails } from '../siteContent.js';
 
 const missionVision = [
   {
@@ -32,21 +31,8 @@ const missionVision = [
   },
 ];
 
-const skills = [
-  { icon: '🌐', name: 'HTML5', level: '95%' },
-  { icon: '🎨', name: 'CSS3', level: '90%' },
-  { icon: '⚡', name: 'JavaScript', level: '88%' },
-  { icon: '⚛️', name: 'React', level: '80%' },
-  { icon: '🅱️', name: 'Bootstrap', level: '92%' },
-  { icon: '🟢', name: 'Node.js', level: '75%' },
-  { icon: '🗄️', name: 'MySQL', level: '78%' },
-  { icon: '🐙', name: 'Git / GitHub', level: '85%' },
-];
-
 export default function About() {
   useDocumentTitle('About — Kabir');
-  useFadeUp();
-  useSkillBars();
 
   return (
     <>
@@ -140,13 +126,9 @@ export default function About() {
         <div className="container">
           <h2 className="section-title">Clients I've Worked With</h2>
           <div className="section-divider"></div>
-          <div className="row g-4">
-            {clients.map((client) => (
-              <div className="col-sm-6 col-lg-3" key={client.name}>
-                <ClientCard {...client} />
-              </div>
-            ))}
-          </div>
+          <ContentCards kind="clients" columnClass="col-sm-6 col-lg-3">
+            {({ icon, name, work }, fade) => <ClientCard icon={icon} name={name} work={work} {...fade} />}
+          </ContentCards>
         </div>
       </section>
 
@@ -154,19 +136,17 @@ export default function About() {
         <div className="container">
           <h2 className="section-title">My Skills</h2>
           <div className="section-divider"></div>
-          <div className="row g-4">
-            {skills.map((skill) => (
-              <div className="col-6 col-md-4 col-lg-2" key={skill.name}>
-                <div className="skill-card">
-                  <span className="skill-icon">{skill.icon}</span>
-                  <div className="skill-name">{skill.name}</div>
-                  <div className="skill-bar-outer">
-                    <div className="skill-bar-inner" data-width={skill.level}></div>
-                  </div>
+          <ContentCards kind="skills" columnClass="col-6 col-md-4 col-lg-2">
+            {(skill, fade) => (
+              <div className="skill-card" {...fade}>
+                <span className="skill-icon">{skill.icon}</span>
+                <div className="skill-name">{skill.name}</div>
+                <div className="skill-bar-outer">
+                  <div className="skill-bar-inner" data-width={`${skill.level}%`}></div>
                 </div>
               </div>
-            ))}
-          </div>
+            )}
+          </ContentCards>
         </div>
       </section>
 

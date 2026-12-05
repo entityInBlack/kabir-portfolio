@@ -1,8 +1,10 @@
 import { useLayoutEffect } from 'react';
 
 // Skill bars grow to their data-width when they are scrolled into view.
-export default function useSkillBars() {
+// "skills" is the shown list; nothing happens while it is empty.
+export default function useSkillBars(skills) {
   useLayoutEffect(() => {
+    if (!skills) return undefined;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -18,5 +20,5 @@ export default function useSkillBars() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [skills]);
 }

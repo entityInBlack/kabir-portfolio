@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom';
 import BottomBack from '../components/BottomBack.jsx';
+import ContentCards from '../components/ContentCards.jsx';
 import FaqAccordion from '../components/FaqAccordion.jsx';
 import PageTitle from '../components/PageTitle.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
-import useFadeUp from '../hooks/useFadeUp.js';
-import { services } from '../siteContent.js';
 
 export default function Service() {
   useDocumentTitle('Services — Kabir');
-  useFadeUp();
 
   return (
     <>
@@ -23,20 +21,19 @@ export default function Service() {
         <div className="container">
           <h2 className="section-title">What I Offer</h2>
           <div className="section-divider"></div>
-          <div className="row g-4">
-            {services.map((service) => (
-              <div className="col-md-6 col-lg-6" key={service.name}>
-                <div className="service-detail-card">
-                  <span className="service-icon">{service.icon}</span>
-                  <div className="service-name">{service.name}</div>
-                  <div className="service-description mb-3">{service.details}</div>
-                  {service.features.map((feature) => (
-                    <div className="service-feature" key={feature}>{feature}</div>
-                  ))}
-                </div>
+          <ContentCards kind="services" columnClass="col-md-6 col-lg-6">
+            {(service, fade) => (
+              <div className="service-detail-card" {...fade}>
+                <span className="service-icon">{service.icon}</span>
+                <div className="service-name">{service.name}</div>
+                <div className="service-description mb-3">{service.details}</div>
+                {service.features.map((feature, i) => (
+                  // The same line can be there twice, so the place is part of the key.
+                  <div className="service-feature" key={`${i} ${feature}`}>{feature}</div>
+                ))}
               </div>
-            ))}
-          </div>
+            )}
+          </ContentCards>
         </div>
       </section>
 

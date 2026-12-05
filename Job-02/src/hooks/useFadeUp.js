@@ -1,9 +1,9 @@
 import { useLayoutEffect } from 'react';
 
-const CARDS = [
-  '.service-card', '.skill-card', '.client-card', '.contact-info-card',
-  '.service-detail-card', '.testimonial-card',
-].join(', ');
+// Cards marked "data-own-fade" load later and are handled by ContentCards.
+const CARDS = ['.service-card', '.contact-info-card', '.testimonial-card']
+  .map((card) => `${card}:not([data-own-fade])`)
+  .join(', ');
 
 // Cards fade up one after another when they are scrolled into view.
 // Pass "content" when the cards appear later, for example after loading from the server.

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm.jsx';
+import ContentCards from '../components/ContentCards.jsx';
 import HeroCarousel from '../components/HeroCarousel.jsx';
 import ProjectGrid from '../components/ProjectGrid.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
@@ -8,7 +9,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import useFadeUp from '../hooks/useFadeUp.js';
 import useProjects from '../hooks/useProjects.js';
 import {
-  aboutIntro, contactDetails, quickFacts, services, socialLinks, testimonials,
+  aboutIntro, contactDetails, quickFacts, socialLinks, testimonials,
 } from '../siteContent.js';
 
 const FEATURED_COUNT = 3;
@@ -88,17 +89,15 @@ function ServicesSection() {
     <section id="service" className="bg-navy-light">
       <div className="container">
         <SectionHeading eyebrow="What I offer" title="Services" />
-        <div className="row g-4">
-          {services.map((service) => (
-            <div className="col-md-6 col-lg-4" key={service.name}>
-              <div className="service-card">
-                <span className="service-icon">{service.icon}</span>
-                <div className="service-name">{service.name}</div>
-                <div className="service-description">{service.line}</div>
-              </div>
+        <ContentCards kind="services" columnClass="col-md-6 col-lg-4">
+          {(service, fade) => (
+            <div className="service-card" {...fade}>
+              <span className="service-icon">{service.icon}</span>
+              <div className="service-name">{service.name}</div>
+              <div className="service-description">{service.line}</div>
             </div>
-          ))}
-        </div>
+          )}
+        </ContentCards>
         <div className="text-center mt-5">
           <Link to="/service" className="btn-outline">View more</Link>
         </div>
