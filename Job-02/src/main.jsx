@@ -6,6 +6,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '../css/style.css';
 import App from './App.jsx';
 
+// The app restores the scroll position itself (hooks/usePageScroll.js).
+window.history.scrollRestoration = 'manual';
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

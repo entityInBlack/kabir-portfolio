@@ -24,7 +24,7 @@ const faqs = [
     answer: (
       <>
         Getting started is simple. Just reach out via the{' '}
-        <Link to="/contact" style={{ color: 'var(--gold)' }}>Contact page</Link>{' '}
+        <Link to="/#contact" style={{ color: 'var(--gold)' }}>Contact section</Link>{' '}
         with a brief description of your project. I'll respond within 24 hours to schedule a free
         30-minute discovery call. After understanding your requirements, I'll send over a proposal
         with timeline and pricing. Once approved, we kick off with a 50% deposit and get building!

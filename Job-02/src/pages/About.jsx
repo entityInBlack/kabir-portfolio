@@ -1,28 +1,35 @@
 import { Link } from 'react-router-dom';
+import BottomBack from '../components/BottomBack.jsx';
 import ClientCard from '../components/ClientCard.jsx';
 import PageTitle from '../components/PageTitle.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import useFadeUp from '../hooks/useFadeUp.js';
 import useSkillBars from '../hooks/useSkillBars.js';
+import { clients, personalDetails } from '../siteContent.js';
 
-const personalDetails = [
-  [
-    { label: '📍 Location', value: 'Dhaka, Bangladesh' },
-    { label: '📧 Email', value: 'kabir@example.com' },
-    { label: '📞 Phone', value: '+880 1700 000000' },
-  ],
-  [
-    { label: '🎓 Degree', value: 'B.Sc. in Computer Science' },
-    { label: '💼 Experience', value: '3+ Years' },
-    { label: '🌐 Freelance', value: 'Available' },
-  ],
-];
-
-const clients = [
-  { logo: '🏢', name: 'TechNova Solutions', role: 'Web Redesign & Optimization' },
-  { logo: '🛒', name: 'ShopEase BD', role: 'E-Commerce Platform' },
-  { logo: '🌱', name: 'GreenLeaf NGO', role: 'Non-Profit Website' },
-  { logo: '🚀', name: 'StartupDhaka', role: 'Full-Stack Web App' },
+const missionVision = [
+  {
+    variant: 'mission',
+    icon: '🎯',
+    title: 'My Mission',
+    text: 'To craft elegant, scalable, and accessible web solutions that genuinely improve people\'s lives. I am committed to writing clean, maintainable code and delivering products that exceed client expectations — on time and on budget.',
+    points: [
+      'Build with purpose & precision',
+      'Prioritise user experience above all',
+      'Deliver real business value through technology',
+    ],
+  },
+  {
+    variant: 'vision',
+    icon: '🔭',
+    title: 'My Vision',
+    text: 'To become a globally recognised full-stack engineer who bridges the gap between cutting-edge technology and human-centred design — contributing to open source, mentoring the next generation, and building products that matter.',
+    points: [
+      'Lead impactful engineering teams',
+      'Contribute to open-source ecosystems',
+      'Make technology accessible to everyone',
+    ],
+  },
 ];
 
 const skills = [
@@ -47,6 +54,7 @@ export default function About() {
         title="About Me"
         subtitle="Software engineer, problem solver, lifelong learner."
         breadcrumb="About"
+        backTo="/#about"
       />
 
       <section className="bg-navy">
@@ -77,6 +85,10 @@ export default function About() {
                   full-stack perspective to every project — ensuring seamless user experiences backed by
                   robust, scalable architecture.
                 </p>
+                <p>
+                  When I'm not coding, I'm exploring new technologies, contributing to open-source
+                  projects, or mentoring aspiring developers in my community.
+                </p>
               </div>
 
               <div className="row">
@@ -93,8 +105,8 @@ export default function About() {
               </div>
 
               <div className="mt-4">
-                <Link to="/portfolio" className="btn-primary me-3">View My Work</Link>{' '}
-                <Link to="/contact" className="btn-outline">Hire Me</Link>
+                <Link to="/#projects" className="btn-primary me-3">View My Work</Link>{' '}
+                <Link to="/#contact" className="btn-outline">Hire Me</Link>
               </div>
             </div>
           </div>
@@ -102,6 +114,29 @@ export default function About() {
       </section>
 
       <section className="bg-navy-light">
+        <div className="container">
+          <p className="section-eyebrow text-center">What drives me</p>
+          <h2 className="section-title">Mission &amp; Vision</h2>
+          <div className="section-divider"></div>
+
+          <div className="row g-4 justify-content-center">
+            {missionVision.map((item) => (
+              <div className="col-md-6 col-lg-5" key={item.variant}>
+                <div className={`mv-card mv-card--${item.variant}`}>
+                  <div className="mv-icon">{item.icon}</div>
+                  <h3 className="mv-title">{item.title}</h3>
+                  <p className="mv-text">{item.text}</p>
+                  <ul className="mv-list">
+                    {item.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-navy">
         <div className="container">
           <h2 className="section-title">Clients I've Worked With</h2>
           <div className="section-divider"></div>
@@ -115,7 +150,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-navy">
+      <section className="bg-navy-light">
         <div className="container">
           <h2 className="section-title">My Skills</h2>
           <div className="section-divider"></div>
@@ -134,6 +169,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <BottomBack fallback="/#about" />
     </>
   );
 }

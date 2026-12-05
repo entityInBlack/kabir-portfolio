@@ -1,12 +1,20 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 // Bootstrap's script that opens and closes the mobile menu (data-bs-toggle="collapse").
 import Collapse from 'bootstrap/js/dist/collapse';
+import useSectionOnScreen from '../hooks/useSectionOnScreen.js';
 import { navLinks } from '../navLinks.js';
 
 export default function Navbar() {
   const menuRef = useRef(null);
-  const { key } = useLocation();
+  const { pathname, key } = useLocation();
+  const onMainPage = pathname === '/';
+  const onScreen = useSectionOnScreen(onMainPage);
+
+  // On other pages the address decides: "/projects/..." highlights Projects, and so on.
+  // On the main page, the testimonials have no link of their own; they follow the services.
+  let active = pathname.split('/')[1];
+  if (onMainPage) active = onScreen === 'testimonials' ? 'service' : onScreen;
 
   // Pages change without a reload, so close the mobile menu after each navigation.
   useEffect(() => {
@@ -33,10 +41,15 @@ export default function Navbar() {
         </button>
         <div className="collapse navbar-collapse" id="navbarNav" ref={menuRef}>
           <ul className="navbar-nav ms-auto">
-            {navLinks.map(({ to, label }) => (
+            {navLinks.map(({ to, section, label }) => (
               <li className="nav-item" key={to}>
-                {/* NavLink adds the "active" class to the current page, including its sub-pages. */}
-                <NavLink className="nav-link" to={to} end={to === '/'}>{label}</NavLink>
+                <Link
+                  className={section === active ? 'nav-link active' : 'nav-link'}
+                  aria-current={section === active ? 'true' : undefined}
+                  to={to}
+                >
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>

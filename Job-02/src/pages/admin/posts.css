@@ -8,6 +8,19 @@
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .admin-posts .post-row:last-child { border-bottom: none; }
+.admin-posts .post-thumb {
+  width: 64px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  object-fit: cover;
+  background: rgba(255,255,255,0.08);
+}
+.admin-posts .post-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.admin-posts .post-actions { white-space: nowrap; }
+@media (max-width: 576px) {
+  .admin-posts .post-row { flex-wrap: wrap; padding: 1rem; }
+}
 .admin-posts .post-info h3 {
   font-family: 'Playfair Display', serif;
   color: var(--white);
@@ -20,7 +33,7 @@
   gap: 0.6rem;
   flex-wrap: wrap;
 }
-.admin-posts .badge-type, .admin-posts .badge-status {
+.admin-posts .badge-featured, .admin-posts .badge-status {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
@@ -29,8 +42,7 @@
   padding: 0.25rem 0.6rem;
   border-radius: 4px;
 }
-.admin-posts .badge-type.project { background: rgba(212,175,55,0.15); color: var(--gold); }
-.admin-posts .badge-type.blog { background: rgba(90,150,220,0.15); color: #6fa8dc; }
+.admin-posts .badge-featured { background: rgba(212,175,55,0.15); color: var(--gold); }
 .admin-posts .badge-status.published { background: rgba(80,180,100,0.15); color: #6fcf7d; }
 .admin-posts .badge-status.draft { background: rgba(255,255,255,0.08); color: var(--gray); }
 .admin-posts .post-date {

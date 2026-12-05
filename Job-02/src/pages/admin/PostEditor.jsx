@@ -1,40 +1,53 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { adminRequest } from '../../adminApi.js';
+import AdminImageList from '../../components/AdminImageList.jsx';
 import AdminPage from '../../components/AdminPage.jsx';
 import PageTitle from '../../components/PageTitle.jsx';
 import useAdminAuth from '../../hooks/useAdminAuth.js';
-import useCoverImage from '../../hooks/useCoverImage.js';
 import useDocumentTitle from '../../hooks/useDocumentTitle.js';
 import useMountedRef from '../../hooks/useMountedRef.js';
+import useProjectImages, { MAX_IMAGES } from '../../hooks/useProjectImages.js';
+import projectImages from '../../projectImages.js';
 import './postEditor.css';
 
-const EMPTY_POST = { title: '', type: 'project', excerpt: '', content: '', published: false };
+const EMPTY_PROJECT = {
+  title: '', excerpt: '', content: '', liveUrl: '', githubUrl: '', tags: '',
+  featured: false, published: false,
+};
 
-// The old and new text for the two modes of the page.
+const MAX_SHORT_LINE = 150;
+
+// Empty, or an address that starts with http:// or https:// (the server checks the same).
+const isLink = (value) => !value || /^https?:\/\//i.test(value);
+
+// "React, Node.js" becomes ['React', 'Node.js'].
+const tagList = (text) => text.split(',').map((tag) => tag.trim()).filter(Boolean);
+
+// The text for the two modes of the page.
 const NEW_MODE = {
-  heading: 'New Post',
-  subtitle: 'Create a new project or blog entry.',
-  save: 'Save Post',
+  heading: 'New Project',
+  subtitle: 'Add a new project.',
+  save: 'Save Project',
   saving: 'Saving...',
   endpoint: '/api/posts/create',
   method: 'POST',
 };
 const EDIT_MODE = {
-  heading: 'Edit Post',
-  subtitle: 'Update this project or blog entry.',
-  save: 'Update Post',
+  heading: 'Edit Project',
+  subtitle: 'Update this project.',
+  save: 'Update Project',
   saving: 'Updating...',
   endpoint: '/api/posts/update',
   method: 'PUT',
 };
 
-// "?id=..." in the address means an existing post is edited.
+// "?id=..." in the address means an existing project is edited.
 export default function PostEditor() {
   const [searchParams] = useSearchParams();
   const editId = searchParams.get('id');
 
-  // The key makes React start fresh when the address changes to another post.
+  // The key makes React start fresh when the address changes to another project.
   return <Editor key={editId || 'new'} editId={editId} />;
 }
 
@@ -44,14 +57,14 @@ function Editor({ editId }) {
   const admin = useAdminAuth();
   const navigate = useNavigate();
   const mounted = useMountedRef();
-  const [post, setPost] = useState(EMPTY_POST);
-  const cover = useCoverImage();
+  const [project, setProject] = useState(EMPTY_PROJECT);
+  const gallery = useProjectImages();
   const [loaded, setLoaded] = useState(!editId);
   const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  // In edit mode, load the post after the login is confirmed.
+  // In edit mode, load the project after the login is confirmed.
   useEffect(() => {
     if (!admin || !editId) return undefined;
     const controller = new AbortController();
@@ -65,60 +78,80 @@ function Editor({ editId }) {
     adminRequest(`/api/posts/get?id=${encodeURIComponent(editId)}`, { signal: controller.signal })
       .then(({ ok, data }) => {
         if (controller.signal.aborted) return;
-        if (!ok || !data.post) {
-          fail(data?.error || 'Post not found. It may have been deleted.');
+        // Old blog posts stay in the database and cannot be edited here.
+        if (!ok || !data.post || data.post.type !== 'project') {
+          fail(data?.error || 'Project not found. It may have been deleted.');
           return;
         }
 
         const found = data.post;
-        setPost({
+        setProject({
           title: found.title || '',
-          type: found.type || 'project',
           excerpt: found.excerpt || '',
           content: found.content || '',
+          liveUrl: found.liveUrl || '',
+          githubUrl: found.githubUrl || '',
+          tags: (found.tags || []).join(', '),
+          featured: !!found.featured,
           published: !!found.published,
         });
-        // Keeping the current image means a save does not remove it.
-        if (found.coverImage?.url) cover.showCurrent(found.coverImage);
+        // Keeping the current images means a save does not remove them.
+        gallery.showCurrent(projectImages(found));
         setLoaded(true);
       })
       .catch(() => {
-        if (!controller.signal.aborted) fail('Could not load post. Please refresh and try again.');
+        if (!controller.signal.aborted) fail('Could not load project. Please refresh and try again.');
       });
 
     return () => controller.abort();
-    // "cover" is new on every render; the post must be loaded only once.
+    // "gallery" is new on every render; the project must be loaded only once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [admin, editId]);
 
-  // Updates one field of the post.
+  // Updates one field of the project.
   const change = (field) => (event) => {
     const { type, checked, value } = event.target;
     const next = type === 'checkbox' ? checked : value;
-    setPost((current) => ({ ...current, [field]: next }));
+    setProject((current) => ({ ...current, [field]: next }));
   };
 
-  const handleImage = (event) => {
-    const file = event.target.files[0];
-    if (file) cover.upload(file);
+  const handleImages = (event) => {
+    const files = [...event.target.files];
+    // Empty the box, so that the same file can be chosen again.
+    event.target.value = '';
+    if (files.length) gallery.add(files);
   };
 
   const handleSave = () => {
     setError('');
-    const title = post.title.trim();
+    const title = project.title.trim();
+    const liveUrl = project.liveUrl.trim();
+    const githubUrl = project.githubUrl.trim();
     if (!title) {
-      setError('Title is required.');
+      setError('Name is required.');
+      return;
+    }
+    if (!isLink(liveUrl)) {
+      setError('Live link must start with http:// or https://');
+      return;
+    }
+    if (!isLink(githubUrl)) {
+      setError('GitHub link must start with http:// or https://');
       return;
     }
 
     setSaving(true);
     const body = {
       title,
-      type: post.type,
-      excerpt: post.excerpt.trim(),
-      content: post.content.trim(),
-      coverImage: cover.coverImage,
-      published: post.published,
+      type: 'project',
+      excerpt: project.excerpt.trim(),
+      content: project.content.trim(),
+      liveUrl,
+      githubUrl,
+      tags: tagList(project.tags),
+      images: gallery.images,
+      featured: project.featured,
+      published: project.published,
     };
     if (editId) body.id = editId;
 
@@ -131,7 +164,7 @@ function Editor({ editId }) {
       .then(({ ok, data }) => {
         if (!mounted.current) return;
         if (ok && data.post) navigate('/admin/posts');
-        else fail(data?.error || 'Could not save post. Please try again.');
+        else fail(data?.error || 'Could not save project. Please try again.');
       })
       .catch(() => fail('Network error. Please try again.'));
   };
@@ -144,7 +177,7 @@ function Editor({ editId }) {
         breadcrumb={
           <>
             <Link to="/admin/dashboard">Admin Dashboard</Link> &nbsp;/&nbsp;{' '}
-            <Link to="/admin/posts">Manage Posts</Link> &nbsp;/&nbsp; <span>{mode.heading}</span>
+            <Link to="/admin/posts">Manage Projects</Link> &nbsp;/&nbsp; <span>{mode.heading}</span>
           </>
         }
       />
@@ -153,56 +186,82 @@ function Editor({ editId }) {
         {admin && loaded ? (
           <div className="service-card" style={{ padding: '2.5rem' }}>
             <div className="form-group">
-              <label htmlFor="titleInput">Title *</label>
-              <input type="text" id="titleInput" placeholder="Post title" value={post.title} onChange={change('title')} />
+              <label htmlFor="titleInput">Name *</label>
+              <input type="text" id="titleInput" placeholder="Project name" value={project.title} onChange={change('title')} />
             </div>
 
             <div className="form-group">
-              <label htmlFor="typeInput">Type *</label>
-              <select id="typeInput" value={post.type} onChange={change('type')}>
-                <option value="project">Project</option>
-                <option value="blog">Blog</option>
-              </select>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="excerptInput">Excerpt</label>
-              <textarea
+              <label htmlFor="excerptInput">Short line</label>
+              <input
+                type="text"
                 id="excerptInput"
-                placeholder="Short summary (optional)"
-                value={post.excerpt}
+                placeholder="One line for the project card"
+                maxLength={MAX_SHORT_LINE}
+                value={project.excerpt}
                 onChange={change('excerpt')}
               />
+              <span className="field-note">{project.excerpt.length} / {MAX_SHORT_LINE}</span>
             </div>
 
             <div className="form-group">
-              <label htmlFor="contentInput">Content</label>
+              <label htmlFor="contentInput">Description</label>
               <textarea
                 id="contentInput"
-                placeholder="Full content (optional)"
+                placeholder="Shown on the project page (optional)"
                 style={{ minHeight: '180px' }}
-                value={post.content}
+                value={project.content}
                 onChange={change('content')}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="imageInput">Cover Image (optional)</label>
+              <label htmlFor="liveUrlInput">Live link (optional)</label>
+              <input type="text" inputMode="url" id="liveUrlInput" placeholder="https://" value={project.liveUrl} onChange={change('liveUrl')} />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="githubUrlInput">GitHub link (optional)</label>
+              <input type="text" inputMode="url" id="githubUrlInput" placeholder="https://github.com/..." value={project.githubUrl} onChange={change('githubUrl')} />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="tagsInput">Technology tags</label>
+              <input type="text" id="tagsInput" placeholder="React, Node.js" value={project.tags} onChange={change('tags')} />
+              <span className="field-note">Commas between tags.</span>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="imageInput">Images (up to {MAX_IMAGES})</label>
+              <AdminImageList
+                images={gallery.images}
+                disabled={saving}
+                onMakeFirst={gallery.makeFirst}
+                onRemove={gallery.remove}
+              />
               <div className="image-upload-row">
-                <input type="file" id="imageInput" accept="image/*" onChange={handleImage} disabled={saving} />
-                {cover.coverImage && (
-                  <img className="image-preview" src={cover.coverImage.url} alt="Cover preview" />
-                )}
-                <span className={`upload-status ${cover.status.type}`.trim()}>{cover.status.text}</span>
+                <input
+                  type="file"
+                  id="imageInput"
+                  accept="image/*"
+                  multiple
+                  onChange={handleImages}
+                  disabled={saving || loadFailed || gallery.uploading}
+                />
+                <span className={`upload-status ${gallery.status.type}`.trim()}>{gallery.status.text}</span>
               </div>
             </div>
 
             <div className="form-group checkbox-row">
-              <input type="checkbox" id="publishedInput" checked={post.published} onChange={change('published')} />
-              <label htmlFor="publishedInput">Publish immediately</label>
+              <input type="checkbox" id="featuredInput" checked={project.featured} onChange={change('featured')} />
+              <label htmlFor="featuredInput">Show on main page</label>
             </div>
 
-            <button className="btn-gold" type="button" onClick={handleSave} disabled={saving || loadFailed || cover.uploading}>
+            <div className="form-group checkbox-row">
+              <input type="checkbox" id="publishedInput" checked={project.published} onChange={change('published')} />
+              <label htmlFor="publishedInput">Published</label>
+            </div>
+
+            <button className="btn-gold" type="button" onClick={handleSave} disabled={saving || loadFailed || gallery.uploading}>
               {saving ? mode.saving : mode.save}
             </button>
 

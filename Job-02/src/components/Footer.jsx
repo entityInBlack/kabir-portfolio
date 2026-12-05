@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { socialLinks } from '../siteContent.js';
 import LiveClock from './LiveClock.jsx';
 
 export default function Footer() {
@@ -12,10 +14,12 @@ export default function Footer() {
             </p>
           </div>
           <div className="col-md-6 text-end">
-            {/* The spaces keep the same gap between links as the old HTML page. */}
-            <a href="#" className="footer-link me-3">GitHub</a>{' '}
-            <a href="#" className="footer-link me-3">LinkedIn</a>{' '}
-            <a href="#" className="footer-link">Twitter</a>
+            {socialLinks.map((link) => (
+              // The spaces keep the gap between the links.
+              <Fragment key={link.label}>
+                <a href={link.href} className="footer-link ms-3">{link.label}</a>{' '}
+              </Fragment>
+            ))}
           </div>
         </div>
       </div>

@@ -1,66 +1,26 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import ContactForm from '../components/ContactForm.jsx';
 import HeroCarousel from '../components/HeroCarousel.jsx';
+import ProjectGrid from '../components/ProjectGrid.jsx';
+import SectionHeading from '../components/SectionHeading.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import useFadeUp from '../hooks/useFadeUp.js';
+import useProjects from '../hooks/useProjects.js';
+import {
+  aboutIntro, contactDetails, quickFacts, services, socialLinks, testimonials,
+} from '../siteContent.js';
 
-const quickFacts = [
-  { label: '📍 Location', value: 'Dhaka, Bangladesh' },
-  { label: '🎓 Degree', value: 'B.Sc. Computer Science' },
-  { label: '📧 Email', value: 'jahinkabir@gmail.com' },
-  { label: '🌐 Freelance', value: 'Available' },
-];
+const FEATURED_COUNT = 3;
 
-const missionVision = [
-  {
-    variant: 'mission',
-    icon: '🎯',
-    title: 'My Mission',
-    text: 'To craft elegant, scalable, and accessible web solutions that genuinely improve people\'s lives. I am committed to writing clean, maintainable code and delivering products that exceed client expectations — on time and on budget.',
-    points: [
-      'Build with purpose & precision',
-      'Prioritise user experience above all',
-      'Deliver real business value through technology',
-    ],
-  },
-  {
-    variant: 'vision',
-    icon: '🔭',
-    title: 'My Vision',
-    text: 'To become a globally recognised full-stack engineer who bridges the gap between cutting-edge technology and human-centred design — contributing to open source, mentoring the next generation, and building products that matter.',
-    points: [
-      'Lead impactful engineering teams',
-      'Contribute to open-source ecosystems',
-      'Make technology accessible to everyone',
-    ],
-  },
-];
-
-const services = [
-  {
-    icon: '💻',
-    name: 'Frontend Development',
-    description: 'Responsive, pixel-perfect interfaces with HTML5, CSS3, React, and Bootstrap.',
-  },
-  {
-    icon: '⚙️',
-    name: 'Backend Development',
-    description: 'Scalable APIs and server-side logic with Node.js, Express, and MySQL.',
-  },
-  {
-    icon: '🔗',
-    name: 'Full-Stack Development',
-    description: 'End-to-end web applications — from database design to polished UI.',
-  },
-  {
-    icon: '⚡',
-    name: 'Web Optimisation',
-    description: 'Performance audits, Core Web Vitals improvements, and SEO enhancements.',
-  },
-];
+// Featured projects first, then the newest others. The list arrives newest first.
+const pickFeatured = (projects) =>
+  [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)]
+    .slice(0, FEATURED_COUNT);
 
 function AboutSection() {
   return (
-    <section className="bg-navy-light">
+    <section id="about" className="bg-navy-light">
       <div className="container">
         {/* The wide side gap is only for large screens; on phones it made the page scroll sideways. */}
         <div className="row align-items-center gy-5 gx-lg-5">
@@ -82,20 +42,7 @@ function AboutSection() {
             <div className="section-divider" style={{ margin: '0.5rem 0 1.5rem' }}></div>
 
             <div className="about-text">
-              <p>
-                Hi! I'm <strong style={{ color: 'var(--gold)' }}>Kabir</strong>, a passionate Software
-                Engineer based in Dhaka, Bangladesh. I specialise in building modern, responsive, and
-                high-performance web applications that solve real-world problems.
-              </p>
-              <p>
-                With 3+ years of hands-on experience across the full stack — from crafting pixel-perfect
-                React interfaces to designing scalable Node.js APIs — I bring both technical depth and a
-                keen eye for design to every project.
-              </p>
-              <p>
-                When I'm not coding, I'm exploring new technologies, contributing to open-source
-                projects, or mentoring aspiring developers in my community.
-              </p>
+              <p>Hi! I'm <strong style={{ color: 'var(--gold)' }}>Kabir</strong>, {aboutIntro}</p>
             </div>
 
             <div className="row g-3 mt-2 mb-4">
@@ -109,8 +56,8 @@ function AboutSection() {
               ))}
             </div>
 
-            <Link to="/about" className="btn-primary me-3">More About Me</Link>{' '}
-            <Link to="/contact" className="btn-outline">Hire Me</Link>
+            <Link to="/about" className="btn-primary me-3">View more</Link>{' '}
+            <Link to="/#contact" className="btn-outline">Hire Me</Link>
           </div>
         </div>
       </div>
@@ -118,27 +65,18 @@ function AboutSection() {
   );
 }
 
-function MissionVisionSection() {
-  return (
-    <section className="bg-navy">
-      <div className="container">
-        <p className="section-eyebrow text-center">What drives me</p>
-        <h2 className="section-title">Mission &amp; Vision</h2>
-        <div className="section-divider"></div>
+function ProjectsSection() {
+  const { status, projects } = useProjects();
+  // The same array until the projects change, so that the cards fade in only once.
+  const featured = useMemo(() => pickFeatured(projects), [projects]);
 
-        <div className="row g-4 justify-content-center">
-          {missionVision.map((item) => (
-            <div className="col-md-6 col-lg-5" key={item.variant}>
-              <div className={`mv-card mv-card--${item.variant}`}>
-                <div className="mv-icon">{item.icon}</div>
-                <h3 className="mv-title">{item.title}</h3>
-                <p className="mv-text">{item.text}</p>
-                <ul className="mv-list">
-                  {item.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
-              </div>
-            </div>
-          ))}
+  return (
+    <section id="projects" className="bg-navy">
+      <div className="container">
+        <SectionHeading eyebrow="My work" title="Projects" />
+        <ProjectGrid status={status} projects={featured} />
+        <div className="text-center mt-5">
+          <Link to="/projects" className="btn-outline">View all projects</Link>
         </div>
       </div>
     </section>
@@ -147,18 +85,46 @@ function MissionVisionSection() {
 
 function ServicesSection() {
   return (
-    <section className="bg-navy-light">
+    <section id="service" className="bg-navy-light">
       <div className="container">
-        <p className="section-eyebrow text-center">What I offer</p>
-        <h2 className="section-title">Services</h2>
-        <div className="section-divider"></div>
+        <SectionHeading eyebrow="What I offer" title="Services" />
         <div className="row g-4">
           {services.map((service) => (
-            <div className="col-md-6 col-lg-3" key={service.name}>
+            <div className="col-md-6 col-lg-4" key={service.name}>
               <div className="service-card">
                 <span className="service-icon">{service.icon}</span>
                 <div className="service-name">{service.name}</div>
-                <div className="service-description">{service.description}</div>
+                <div className="service-description">{service.line}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="text-center mt-5">
+          <Link to="/service" className="btn-outline">View more</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TestimonialsSection() {
+  return (
+    <section id="testimonials" className="bg-navy">
+      <div className="container">
+        <SectionHeading eyebrow="Kind words" title="Client Feedback" />
+        <div className="row g-4 justify-content-center">
+          {testimonials.map((testimonial) => (
+            <div className="col-md-6" key={testimonial.name}>
+              <div className="testimonial-card text-center d-flex flex-column justify-content-center">
+                {testimonial.photo && (
+                  <div className="testimonial-img-wrapper">
+                    <img src={testimonial.photo} alt={testimonial.name} className="testimonial-img" />
+                  </div>
+                )}
+                <p className={testimonial.photo ? 'testimonial-text mt-4' : 'testimonial-text'}>
+                  {testimonial.text}
+                </p>
+                <div className="testimonial-author">{testimonial.author}</div>
               </div>
             </div>
           ))}
@@ -168,25 +134,42 @@ function ServicesSection() {
   );
 }
 
-function FeedbackSection() {
+function ContactSection() {
   return (
-    <section className="bg-navy">
+    <section id="contact" className="contact-form-section">
       <div className="container">
-        <p className="section-eyebrow text-center">Kind words</p>
-        <h2 className="section-title">Client Feedback</h2>
-        <div className="section-divider"></div>
-
-        <div className="row justify-content-center">
-          <div className="col-md-8 col-lg-6">
-            <div className="testimonial-card text-center">
-              <div className="testimonial-img-wrapper">
-                <img src="/images/apu roy.jpg" alt="Apu Roy" className="testimonial-img" />
+        <SectionHeading eyebrow="Let's work together" title="Get In Touch" />
+        <div className="row g-4 justify-content-center">
+          {contactDetails.map((card) => (
+            <div className="col-sm-6 col-lg-4" key={card.label}>
+              <div className="contact-info-card">
+                <span className="contact-icon">{card.icon}</span>
+                <div className="contact-label">{card.label}</div>
+                <div className="contact-value">{card.value}</div>
+                <div className="contact-note">{card.note}</div>
+                {card.mapUrl && (
+                  <a href={card.mapUrl} target="_blank" rel="noopener noreferrer" className="contact-map-link">
+                    Open in Google Maps ↗
+                  </a>
+                )}
               </div>
-              <p className="testimonial-text mt-4">
-                "Kabir built our company website from scratch and delivered beyond expectations.
-                The design was stunning and everything loaded incredibly fast."
-              </p>
-              <div className="testimonial-author">— Apu Roy, Nirapod Bangladesh Shongstha</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="d-flex gap-3 flex-wrap justify-content-center mt-5">
+          {socialLinks.map((link) => (
+            <a href={link.href} className="btn-outline" style={{ padding: '0.6rem 1.5rem', fontSize: '0.88rem' }} key={link.label}>
+              {link.icon} {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="row justify-content-center mt-5">
+          <div className="col-lg-7">
+            <h3 className="contact-form-title">Send a Message</h3>
+            <div className="service-card contact-form-card">
+              <ContactForm />
             </div>
           </div>
         </div>
@@ -201,13 +184,14 @@ export default function Home() {
 
   return (
     <>
-      <section className="p-0">
+      <section id="home" className="p-0">
         <HeroCarousel />
       </section>
       <AboutSection />
-      <MissionVisionSection />
+      <ProjectsSection />
       <ServicesSection />
-      <FeedbackSection />
+      <TestimonialsSection />
+      <ContactSection />
     </>
   );
 }

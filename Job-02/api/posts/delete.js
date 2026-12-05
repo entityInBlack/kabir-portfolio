@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Post = require('../../models/Post');
 const { deleteImage } = require('../utils/cloudinary');
+const { imageIds } = require('../../lib/projectFields');
 
 let isConnected = false;
 
@@ -49,11 +50,11 @@ module.exports = async (req, res) => {
       return res.status(404).json({ error: 'Post not found' });
     }
 
-    if (deleted.coverImage && deleted.coverImage.publicId) {
+    for (const publicId of imageIds(deleted)) {
       try {
-        await deleteImage(deleted.coverImage.publicId);
+        await deleteImage(publicId);
       } catch (imgErr) {
-        console.error('Cloudinary cleanup failed for', deleted.coverImage.publicId, imgErr);
+        console.error('Cloudinary cleanup failed for', publicId, imgErr);
       }
     }
 

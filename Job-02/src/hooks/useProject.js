@@ -1,34 +1,34 @@
 import { useEffect, useState } from 'react';
 
-const LOADING = { status: 'loading', post: null };
+const LOADING = { status: 'loading', project: null };
 
-// Loads one published post by its slug.
-export default function usePost(type, slug) {
+// Loads one published project by its slug.
+export default function useProject(slug) {
   const [result, setResult] = useState(LOADING);
 
   useEffect(() => {
     const controller = new AbortController();
     setResult(LOADING);
 
-    fetch(`/api/posts/get-by-slug?slug=${encodeURIComponent(slug)}&type=${type}`, {
+    fetch(`/api/posts/get-by-slug?slug=${encodeURIComponent(slug)}&type=project`, {
       signal: controller.signal,
     })
       .then(async (res) => {
         if (res.status === 404) {
-          setResult({ status: 'notFound', post: null });
+          setResult({ status: 'notFound', project: null });
           return;
         }
         if (!res.ok) throw new Error('Request failed');
         const data = await res.json();
         if (!data || !data.post) throw new Error('Malformed response');
-        setResult({ status: 'ready', post: data.post });
+        setResult({ status: 'ready', project: data.post });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setResult({ status: 'error', post: null });
+        if (!controller.signal.aborted) setResult({ status: 'error', project: null });
       });
 
     return () => controller.abort();
-  }, [type, slug]);
+  }, [slug]);
 
   return result;
 }

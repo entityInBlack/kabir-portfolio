@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Post = require('../../models/Post');
+const { projectFields } = require('../../lib/projectFields');
 
 
 // Reuse connection across invocations (serverless best practice)
@@ -31,14 +32,19 @@ module.exports = async (req, res) => {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 
-  const { title, type, excerpt, content, coverImage, published } = req.body;
+  const { title, type = 'project', excerpt, content, published } = req.body;
 
-  if (!title || !type) {
-    return res.status(400).json({ error: 'Title and type are required' });
+  if (!title) {
+    return res.status(400).json({ error: 'Title is required' });
   }
 
   if (type !== 'project' && type !== 'blog') {
     return res.status(400).json({ error: 'Type must be "project" or "blog"' });
+  }
+
+  const { fields, error } = projectFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
   }
 
   try {
@@ -49,8 +55,8 @@ module.exports = async (req, res) => {
       type,
       excerpt,
       content,
-      coverImage,
       published: published || false,
+      ...fields,
     });
 
     await post.save();

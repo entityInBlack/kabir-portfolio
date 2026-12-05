@@ -12,6 +12,12 @@ const PostSchema = new mongoose.Schema(
       publicId: { type: String },
     },
     published: { type: Boolean, default: false },
+    // Project fields. "images" replaces "coverImage", which only older projects have.
+    liveUrl: { type: String },
+    githubUrl: { type: String },
+    tags: [{ type: String }],
+    images: [{ _id: false, url: { type: String }, publicId: { type: String } }],
+    featured: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

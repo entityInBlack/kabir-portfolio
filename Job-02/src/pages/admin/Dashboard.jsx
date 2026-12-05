@@ -36,14 +36,14 @@ export default function Dashboard() {
               <span>{admin.email || 'Admin'}</span>
             </h2>
             <p style={{ color: 'var(--gray)', fontSize: '0.95rem', marginBottom: '2rem' }}>
-              You&apos;re securely logged in. Use Manage Posts to add or edit your projects and blogs.
+              You&apos;re securely logged in. Use Manage Projects to add or edit your projects.
             </p>
             <Link
               to="/admin/posts"
               className="btn-outline"
               style={{ textDecoration: 'none', display: 'inline-block', marginRight: '0.75rem' }}
             >
-              Manage Posts
+              Manage Projects
             </Link>{' '}
             <button type="button" className="btn-outline" style={{ border: 'none', cursor: 'pointer' }} onClick={logOut}>
               Log Out

@@ -16,6 +16,7 @@
   --gray-dim:   #888888;
   --card-bg:    #0d1333;
   --shadow-gold: rgba(245, 166, 35, 0.18);
+  --menu-height: 90px; /* the fixed menu */
 }
 
 /* --- Reset & Base --- */
@@ -566,20 +567,31 @@ section { padding: 90px 0; }
 }
 .form-control::placeholder { color: var(--gray-dim) !important; }
 
-/* Map placeholder */
-.map-placeholder {
-  background: linear-gradient(135deg, var(--navy-light) 0%, var(--card-bg) 100%);
-  border: 1px solid rgba(245,166,35,0.2);
-  border-radius: 12px;
-  min-height: 340px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 1rem;
-  color: var(--gray);
+.contact-note {
+  color: var(--gray-dim);
+  font-size: 0.82rem;
+  margin-top: 0.3rem;
 }
-.map-placeholder .map-icon { font-size: 3.5rem; }
-.map-placeholder p { font-size: 0.95rem; }
-.map-placeholder small { color: var(--gray-dim); font-size: 0.82rem; }
+.contact-map-link {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.6rem;
+  text-decoration: none;
+}
+.contact-map-link:hover { color: var(--gold); text-decoration: underline; }
+.contact-form-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.6rem;
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+.contact-form-card { padding: 2.5rem; }
+@media (max-width: 576px) {
+  .contact-form-card { padding: 1.5rem 1.1rem; }
+}
 
 /* ============================================================
    ANIMATIONS
@@ -1203,4 +1215,94 @@ section { padding: 90px 0; }
 }
 .project-detail-notfound p {
   color: var(--gray);
+}
+
+
+/* ============================================================
+   MAIN PAGE SECTIONS AND FULL PAGES
+   ============================================================ */
+/* A section the menu glides to must not hide under the fixed menu. */
+#about, #projects, #service, #testimonials, #contact { scroll-margin-top: var(--menu-height); }
+
+.back-button {
+  padding: 0.45rem 1.3rem;
+  font-size: 0.85rem;
+}
+.bottom-back {
+  background-color: var(--navy);
+  border-top: 1px solid rgba(245,166,35,0.2);
+  padding: 2rem 0;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.project-card-body .project-tags { margin-top: 0.4rem; }
+.project-tags li {
+  background: rgba(245,166,35,0.12);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.7rem;
+  border-radius: 50px;
+}
+.project-detail-title, .project-detail-content { overflow-wrap: anywhere; }
+
+.project-gallery button {
+  display: block;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: zoom-in;
+}
+.project-gallery .project-gallery-main { width: 100%; }
+.project-gallery .project-detail-img { display: block; margin-bottom: 0; }
+.project-gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.project-gallery-thumb img {
+  width: 110px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(245,166,35,0.25);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgba(5, 8, 20, 0.92);
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
 }

@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
     await connectDB();
 
     // Never delete an image that a post still shows.
-    if (await Post.exists({ 'coverImage.publicId': publicId })) {
+    if (await Post.exists({ $or: [{ 'coverImage.publicId': publicId }, { 'images.publicId': publicId }] })) {
       return res.status(409).json({ error: 'Image is used by a post' });
     }
 

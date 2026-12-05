@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Post = require('../../models/Post');
 const { deleteImage } = require('../utils/cloudinary');
+const { projectFields, imageIds } = require('../../lib/projectFields');
 
 let isConnected = false;
 
@@ -31,7 +32,7 @@ module.exports = async (req, res) => {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 
-  const { id, title, type, excerpt, content, coverImage, published } = req.body;
+  const { id, title, type = 'project', excerpt, content, published } = req.body;
 
   if (!id) {
     return res.status(400).json({ error: 'Post id is required' });
@@ -41,12 +42,17 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Invalid post id' });
   }
 
-  if (!title || !type) {
-    return res.status(400).json({ error: 'Title and type are required' });
+  if (!title) {
+    return res.status(400).json({ error: 'Title is required' });
   }
 
   if (type !== 'project' && type !== 'blog') {
     return res.status(400).json({ error: 'Type must be "project" or "blog"' });
+  }
+
+  const { fields, error } = projectFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
   }
 
   try {
@@ -54,23 +60,25 @@ module.exports = async (req, res) => {
 
     const previous = await Post.findById(id);
 
-    const updated = await Post.findByIdAndUpdate(
-      id,
-      { title, type, excerpt, content, coverImage, published: published || false },
-      { new: true, runValidators: true }
-    );
+    const changes = { title, type, excerpt, content, published: published || false, ...fields };
+    // A project saved with "images" no longer needs the older cover image.
+    if (fields.images) changes.$unset = { coverImage: 1 };
+
+    const updated = await Post.findByIdAndUpdate(id, changes, { new: true, runValidators: true });
 
     if (!updated) {
       return res.status(404).json({ error: 'Post not found' });
     }
 
-    // Delete the replaced cover image, only after the post is saved.
-    const oldImage = previous?.coverImage?.publicId;
-    if (oldImage && coverImage !== undefined && coverImage?.publicId !== oldImage) {
-      try {
-        await deleteImage(oldImage);
-      } catch (imgErr) {
-        console.error('Cloudinary cleanup failed for', oldImage, imgErr);
+    // Delete the images that are no longer used, only after the post is saved.
+    if (fields.images) {
+      const kept = new Set(fields.images.map((image) => image.publicId));
+      for (const oldImage of imageIds(previous).filter((publicId) => !kept.has(publicId))) {
+        try {
+          await deleteImage(oldImage);
+        } catch (imgErr) {
+          console.error('Cloudinary cleanup failed for', oldImage, imgErr);
+        }
       }
     }
 

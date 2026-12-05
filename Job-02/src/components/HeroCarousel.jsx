@@ -9,21 +9,21 @@ const slides = [
     heading: <>Hi, I'm <span className="gold">Kabir</span></>,
     sub: 'Software Engineer & Full-Stack Developer',
     button: 'View My Work',
-    to: '/portfolio',
+    to: '/#projects',
   },
   {
     tagline: 'What I do best',
     heading: <>Crafting <span className="gold">Elegant</span> Web Solutions</>,
     sub: 'From pixel-perfect UIs to robust backend APIs',
     button: 'Explore Services',
-    to: '/service',
+    to: '/#service',
   },
   {
     tagline: "Let's build something great",
     heading: <>Got a <span className="gold">Project</span> in Mind?</>,
     sub: "I'm available for freelance & full-time opportunities",
     button: 'Get In Touch',
-    to: '/contact',
+    to: '/#contact',
   },
 ];
 
