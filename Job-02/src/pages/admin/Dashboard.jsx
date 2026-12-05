@@ -39,7 +39,7 @@ export default function Dashboard() {
             >
               Welcome back
             </p>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--white)', fontSize: '1.6rem', marginBottom: '1rem' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--white)', fontSize: 'clamp(1rem, 5vw, 1.6rem)', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
               <span>{admin.email || 'Admin'}</span>
             </h2>
             <p style={{ color: 'var(--gray)', fontSize: '0.95rem', marginBottom: '2rem' }}>

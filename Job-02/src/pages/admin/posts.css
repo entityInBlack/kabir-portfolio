@@ -27,6 +27,8 @@
 .admin-posts .post-actions { white-space: nowrap; }
 @media (max-width: 576px) {
   .admin-posts .post-row { flex-wrap: wrap; padding: 1rem; }
+  /* The buttons get their own line, so that the name has the full width. */
+  .admin-posts .post-actions { width: 100%; text-align: right; }
 }
 .admin-posts .post-info h3 {
   font-family: 'Playfair Display', serif;

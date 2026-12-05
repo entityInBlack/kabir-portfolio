@@ -187,20 +187,22 @@ function Manager({ kind }) {
           </div>
         )}
 
-        <button className="btn-gold" type="submit" disabled={saving}>
-          {saving ? 'Saving...' : `Save ${one}`}
-        </button>{' '}
-        <button
-          className="btn-outline ms-2"
-          type="button"
-          disabled={saving}
-          onClick={() => {
-            setError('');
-            setEditing(null);
-          }}
-        >
-          Cancel
-        </button>
+        <div className="d-flex flex-wrap align-items-center gap-3">
+          <button className="btn-gold" type="submit" disabled={saving}>
+            {saving ? 'Saving...' : `Save ${one}`}
+          </button>
+          <button
+            className="btn-outline"
+            type="button"
+            disabled={saving}
+            onClick={() => {
+              setError('');
+              setEditing(null);
+            }}
+          >
+            Cancel
+          </button>
+        </div>
         {error && <p className="form-error">{error}</p>}
       </form>
     );
