@@ -290,6 +290,8 @@ section { padding: 90px 0; }
   transition: box-shadow 0.3s;
 }
 .testimonial-card:hover { box-shadow: 0 10px 30px var(--shadow-gold); }
+/* Feedback is typed in the admin panel, so a very long word must not widen the page. */
+.testimonial-card { overflow-wrap: anywhere; }
 .testimonial-text {
   color: var(--white);
   font-style: italic;
@@ -319,6 +321,15 @@ section { padding: 90px 0; }
   object-fit: cover;
   border: 3px solid var(--gold);
   box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.15);
+}
+
+/* A person icon in the same circle, for a client without a photo. */
+.testimonial-img--none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  background: rgba(245, 166, 35, 0.08);
 }
 
 /* ============================================================

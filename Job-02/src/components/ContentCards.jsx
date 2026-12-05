@@ -3,7 +3,7 @@ import useFadeUp from '../hooks/useFadeUp.js';
 import useSkillBars from '../hooks/useSkillBars.js';
 
 // A row of cards from the database. "children" draws one card and puts "fade" on it.
-export default function ContentCards({ kind, columnClass, children }) {
+export default function ContentCards({ kind, rowClass = 'row g-4', columnClass, children }) {
   const items = useContent(kind);
   // These cards arrive late, so they get their own fade-in and skill bars.
   useFadeUp(`[data-own-fade="${kind}"]`, items);
@@ -18,7 +18,7 @@ export default function ContentCards({ kind, columnClass, children }) {
   }
 
   return (
-    <div className="row g-4">
+    <div className={rowClass}>
       {items.map((item) => (
         <div className={columnClass} key={item.id || item.name}>
           {children(item, { 'data-own-fade': kind })}

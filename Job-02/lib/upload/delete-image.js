@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Post = require('../../models/Post');
+const Content = require('../../models/Content');
 const { deleteImage } = require('../utils/cloudinary');
 
 let isConnected = false;
@@ -42,6 +43,11 @@ module.exports = async (req, res) => {
     // Never delete an image that a post still shows.
     if (await Post.exists({ $or: [{ 'coverImage.publicId': publicId }, { 'images.publicId': publicId }] })) {
       return res.status(409).json({ error: 'Image is used by a post' });
+    }
+
+    // Or a photo that the client feedback shows.
+    if (await Content.exists({ 'items.photo.publicId': publicId })) {
+      return res.status(409).json({ error: 'Image is used by client feedback' });
     }
 
     const result = await deleteImage(publicId);

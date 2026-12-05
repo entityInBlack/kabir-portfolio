@@ -1,4 +1,4 @@
-// Checks and cleans the services, clients and skills lists sent by the admin.
+// Checks and cleans the services, clients, skills and client feedback sent by the admin.
 // This file stays outside api/, because Vercel turns every file in api/ into a function.
 const crypto = require('crypto');
 
@@ -6,14 +6,21 @@ const MAX_ITEMS = 30;
 const MAX_FEATURES = 12;
 const MAX_FEATURE_LENGTH = 150;
 
-// The text fields of each list: [name, label, longest allowed]. All are required.
+// The text fields of each list: [name, label, longest allowed, optional]. The rest are required.
 const ICON = ['icon', 'Icon', 16];
 const NAME = ['name', 'Name', 80];
 const TEXT_FIELDS = {
   services: [ICON, NAME, ['line', 'Short line', 200], ['details', 'Full description', 1000]],
   clients: [ICON, NAME, ['work', 'Work done', 120]],
   skills: [ICON, NAME],
+  testimonials: [['text', 'Feedback text', 600], NAME, ['from', 'Company or title', 120, true]],
 };
+
+// Lists whose entries can be a draft.
+const HAS_DRAFTS = ['services', 'testimonials'];
+
+// An uploaded photo, or one of the website's own pictures.
+const PHOTO_ADDRESS = /^(https:\/\/|\/images\/|data:image\/)/;
 
 const isKind = (kind) => Object.prototype.hasOwnProperty.call(TEXT_FIELDS, kind);
 
@@ -26,9 +33,9 @@ function cleanItem(kind, source) {
     : crypto.randomUUID();
   const item = { id };
 
-  for (const [field, label, longest] of TEXT_FIELDS[kind]) {
+  for (const [field, label, longest, optional] of TEXT_FIELDS[kind]) {
     const value = typeof source[field] === 'string' ? source[field].trim() : '';
-    if (!value) return { error: `${label} is required` };
+    if (!value && !optional) return { error: `${label} is required` };
     if (value.length > longest) return { error: `${label} can have at most ${longest} characters` };
     item[field] = value;
   }
@@ -44,7 +51,14 @@ function cleanItem(kind, source) {
       return { error: `Each feature can have at most ${MAX_FEATURE_LENGTH} characters` };
     }
     item.features = lines;
-    item.published = source.published === true;
+  }
+
+  if (HAS_DRAFTS.includes(kind)) item.published = source.published === true;
+
+  if (kind === 'testimonials' && source.photo) {
+    const { url, publicId } = source.photo;
+    if (typeof url !== 'string' || !PHOTO_ADDRESS.test(url)) return { error: 'The photo address is not valid' };
+    item.photo = typeof publicId === 'string' && publicId ? { url, publicId } : { url };
   }
 
   if (kind === 'skills') {
@@ -79,4 +93,7 @@ function contentFields(kind, list) {
 // What visitors may see: drafts are left out.
 const publicItems = (items) => items.filter((item) => item.published !== false);
 
-module.exports = { contentFields, isKind, publicItems };
+// The Cloudinary ids of the uploaded photos in a list.
+const photoIds = (items) => (items || []).map((item) => item.photo?.publicId).filter(Boolean);
+
+module.exports = { contentFields, isKind, publicItems, photoIds };

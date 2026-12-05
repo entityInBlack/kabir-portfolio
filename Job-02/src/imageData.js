@@ -25,6 +25,23 @@ const loadImage = (src) =>
     image.src = src;
   });
 
+const PHOTO_SIZE = 400;
+
+// A person's photo: the middle of the picture, square and small. It is shown in a circle.
+export async function photoData(file) {
+  const image = await loadImage(await readFile(file));
+  const { naturalWidth: width, naturalHeight: height } = image;
+  const side = Math.min(width, height);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.min(side, PHOTO_SIZE));
+  canvas.height = canvas.width;
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, (width - side) / 2, (height - side) / 2, side, side, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.9);
+}
+
 // The chosen file as text (a "data:" address), 16:9 and small enough to upload.
 export default async function imageData(file) {
   const original = await readFile(file);

@@ -5,11 +5,12 @@ import ContentCards from '../components/ContentCards.jsx';
 import HeroCarousel from '../components/HeroCarousel.jsx';
 import ProjectGrid from '../components/ProjectGrid.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
+import TestimonialPhoto from '../components/TestimonialPhoto.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import useFadeUp from '../hooks/useFadeUp.js';
 import useProjects from '../hooks/useProjects.js';
 import {
-  aboutIntro, contactDetails, quickFacts, socialLinks, testimonials,
+  aboutIntro, contactDetails, quickFacts, socialLinks,
 } from '../siteContent.js';
 
 const FEATURED_COUNT = 3;
@@ -111,23 +112,15 @@ function TestimonialsSection() {
     <section id="testimonials" className="bg-navy">
       <div className="container">
         <SectionHeading eyebrow="Kind words" title="Client Feedback" />
-        <div className="row g-4 justify-content-center">
-          {testimonials.map((testimonial) => (
-            <div className="col-md-6" key={testimonial.name}>
-              <div className="testimonial-card text-center d-flex flex-column justify-content-center">
-                {testimonial.photo && (
-                  <div className="testimonial-img-wrapper">
-                    <img src={testimonial.photo} alt={testimonial.name} className="testimonial-img" />
-                  </div>
-                )}
-                <p className={testimonial.photo ? 'testimonial-text mt-4' : 'testimonial-text'}>
-                  {testimonial.text}
-                </p>
-                <div className="testimonial-author">{testimonial.author}</div>
-              </div>
+        <ContentCards kind="testimonials" rowClass="row g-4 justify-content-center" columnClass="col-md-6">
+          {({ text, name, from, photo }, fade) => (
+            <div className="testimonial-card text-center d-flex flex-column justify-content-center" {...fade}>
+              <TestimonialPhoto url={photo?.url} name={name} />
+              <p className="testimonial-text mt-4">{text}</p>
+              <div className="testimonial-author">— {from ? `${name}, ${from}` : name}</div>
             </div>
-          ))}
-        </div>
+          )}
+        </ContentCards>
       </div>
     </section>
   );

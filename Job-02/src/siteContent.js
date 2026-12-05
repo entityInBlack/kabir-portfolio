@@ -32,7 +32,8 @@ export const personalDetails = [
   ],
 ];
 
-// Services, clients and skills are edited on the admin pages and kept in the database.
+// Services, clients, skills and client feedback are edited on the admin pages and kept in
+// the database.
 // The lists below are shown only until they have been put into the database.
 // "line" is shown on the main page, "details" and "features" on the Service page.
 const services = [
@@ -116,17 +117,18 @@ const services = [
   },
 ];
 
-export const testimonials = [
+// Client feedback on the main page. "from" is the company or title after the name.
+const testimonials = [
   {
     text: '"Kabir built our company website from scratch and delivered beyond expectations. The design was stunning and everything loaded incredibly fast."',
-    author: '— Apu Roy, Nirapod Bangladesh Shongstha',
-    photo: '/images/apu roy.jpg',
     name: 'Apu Roy',
+    from: 'Nirapod Bangladesh Shongstha',
+    photo: { url: '/images/apu roy.jpg' },
   },
   {
     text: '"Working with Kabir was smooth from start to finish. He understood exactly what we needed and delivered a beautiful, fast e-commerce site."',
-    author: '— Ashish kumar mondol, HSTU CSE department',
     name: 'Ashish kumar mondol',
+    from: 'HSTU CSE department',
   },
 ];
 
@@ -149,7 +151,7 @@ const skills = [
   { icon: '🐙', name: 'Git / GitHub', level: 85 },
 ];
 
-export const contentDefaults = { services, clients, skills };
+export const contentDefaults = { services, clients, skills, testimonials };
 
 export const contactDetails = [
   { icon: '📧', label: 'Email', value: email, note: 'I reply within 24 hours' },

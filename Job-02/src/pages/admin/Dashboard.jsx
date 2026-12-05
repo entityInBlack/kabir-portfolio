@@ -10,6 +10,7 @@ const MANAGE_PAGES = [
   { to: '/admin/content/services', label: 'Manage Services' },
   { to: '/admin/content/clients', label: 'Manage Clients' },
   { to: '/admin/content/skills', label: 'Manage Skills' },
+  { to: '/admin/content/testimonials', label: 'Manage Client Feedback' },
 ];
 
 export default function Dashboard() {

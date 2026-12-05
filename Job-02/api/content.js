@@ -1,9 +1,11 @@
-// /api/content?kind=services|clients|skills
+// /api/content?kind=services|clients|skills|testimonials
 // GET reads a list. PUT (admin only) saves the whole list: add, edit, delete and order.
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const Content = require('../models/Content');
-const { contentFields, isKind, publicItems } = require('../lib/contentFields');
+const Post = require('../models/Post');
+const { contentFields, isKind, publicItems, photoIds } = require('../lib/contentFields');
+const { deleteImage } = require('../lib/utils/cloudinary');
 
 let isConnected = false;
 
@@ -20,6 +22,20 @@ function validToken(authHeader) {
     return true;
   } catch (err) {
     return false;
+  }
+}
+
+// Deletes the photos that the saved list no longer uses. A failure only leaves the
+// photo in Cloudinary, so it does not undo the save.
+async function deleteUnused(before, after) {
+  const kept = new Set(photoIds(after));
+  for (const publicId of photoIds(before).filter((id) => !kept.has(id))) {
+    try {
+      const inPost = await Post.exists({ $or: [{ 'coverImage.publicId': publicId }, { 'images.publicId': publicId }] });
+      if (!inPost) await deleteImage(publicId);
+    } catch (err) {
+      console.error('Cloudinary cleanup failed for', publicId, err);
+    }
   }
 }
 
@@ -54,7 +70,9 @@ module.exports = async (req, res) => {
     await connectDB();
 
     if (req.method === 'PUT') {
-      await Content.findOneAndUpdate({ kind }, { items }, { upsert: true, runValidators: true });
+      // Gives back the list as it was before this save.
+      const before = await Content.findOneAndUpdate({ kind }, { items }, { upsert: true, runValidators: true });
+      await deleteUnused(before?.items, items);
       return res.status(200).json({ items });
     }
 
