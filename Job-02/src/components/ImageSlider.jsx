@@ -32,7 +32,7 @@ export default function ImageSlider({ images, renderSlide, paused = false }) {
 
   return (
     <div
-      className="image-slider"
+      className={keyboardInside ? 'image-slider keyboard' : 'image-slider'}
       // Only a real mouse pauses it. A finger would leave it paused for good.
       onPointerEnter={(event) => event.pointerType === 'mouse' && setMouseOver(true)}
       onPointerLeave={() => setMouseOver(false)}

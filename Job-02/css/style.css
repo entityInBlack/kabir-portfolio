@@ -1152,14 +1152,15 @@ section { padding: 90px 0; }
 
 .project-card-img-wrapper {
   width: 100%;
-  height: 200px;
+  aspect-ratio: 16 / 9; /* the same shape as the uploaded images */
   flex-shrink: 0;
   overflow: hidden;
+  background: var(--card-bg);
 }
 .project-card-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -1266,7 +1267,6 @@ section { padding: 90px 0; }
 /* The slider on the project page. The whole image is shown, not cut. */
 .project-gallery {
   aspect-ratio: 16 / 9;
-  max-height: 420px;
   width: 100%;
   border-radius: 6px;
   border: 1px solid rgba(245,166,35,0.25);
@@ -1367,14 +1367,18 @@ section { padding: 90px 0; }
   background: rgba(255, 255, 255, 0.5);
 }
 .slider-dot.active::before { background: var(--gold); }
-/* With a mouse the arrows and dots show only while it is over the picture.
-   Phones have no hover, so there they stay visible. */
+/* With a mouse the arrows and dots show only while it is over the card (or over the
+   picture on the project page). Phones have no hover, so there they stay visible.
+   "keyboard" is set while someone moves through the slider with the Tab key; a mouse
+   click does not set it, so the controls do not stay after a click. */
 @media (hover: hover) {
   .slider-arrow, .slider-dots { opacity: 0; transition: opacity 0.25s ease; }
+  .project-card:hover .slider-arrow,
+  .project-card:hover .slider-dots,
   .image-slider:hover .slider-arrow,
   .image-slider:hover .slider-dots,
-  .slider-arrow:focus-visible,
-  .slider-dots:focus-within { opacity: 1; }
+  .image-slider.keyboard .slider-arrow,
+  .image-slider.keyboard .slider-dots { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .image-slide, .image-slide.active { transition: none; }
