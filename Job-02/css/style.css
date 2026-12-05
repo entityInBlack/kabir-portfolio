@@ -1336,13 +1336,6 @@ section { padding: 90px 0; }
 }
 .slider-arrow--prev { left: 8px; }
 .slider-arrow--next { right: 8px; }
-/* With a mouse the arrows show only while it is over the picture.
-   Phones have no hover, so there they stay visible. */
-@media (hover: hover) {
-  .slider-arrow { opacity: 0; transition: opacity 0.25s ease; }
-  .image-slider:hover .slider-arrow,
-  .slider-arrow:focus-visible { opacity: 1; }
-}
 .slider-dots {
   position: absolute;
   z-index: 2;
@@ -1374,6 +1367,15 @@ section { padding: 90px 0; }
   background: rgba(255, 255, 255, 0.5);
 }
 .slider-dot.active::before { background: var(--gold); }
+/* With a mouse the arrows and dots show only while it is over the picture.
+   Phones have no hover, so there they stay visible. */
+@media (hover: hover) {
+  .slider-arrow, .slider-dots { opacity: 0; transition: opacity 0.25s ease; }
+  .image-slider:hover .slider-arrow,
+  .image-slider:hover .slider-dots,
+  .slider-arrow:focus-visible,
+  .slider-dots:focus-within { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .image-slide, .image-slide.active { transition: none; }
 }
