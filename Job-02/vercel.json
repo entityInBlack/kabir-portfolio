@@ -4,6 +4,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/api/auth/:action", "destination": "/api/auth?action=:action" },
+    { "source": "/api/posts/:action", "destination": "/api/posts?action=:action" },
+    { "source": "/api/upload/:action", "destination": "/api/upload?action=:action" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "crons": [
