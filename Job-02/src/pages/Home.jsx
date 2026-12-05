@@ -186,7 +186,7 @@ function FeedbackSection() {
                 "Kabir built our company website from scratch and delivered beyond expectations.
                 The design was stunning and everything loaded incredibly fast."
               </p>
-              <div className="testimonial-author">— Apu roy, Startup Founder</div>
+              <div className="testimonial-author">— Apu Roy, Nirapod Bangladesh Shongstha</div>
             </div>
           </div>
         </div>
